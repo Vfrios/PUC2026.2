@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 4 – Estruturas de Repetição e de Dados Homogêneas</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 4 – Estruturas de Repetição e de Dados Homogêneas</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-4-estruturas-de-repeticao-e-de-dados-homogeneas">https://pucminas.instructure.com/courses/290144/pages/topico-4-estruturas-de-repeticao-e-de-dados-homogeneas</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18779374/preview?verifier=2933e78b-975d-4966-80a9-1a99e043fbc2" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779374" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;"><span style="font-size: 18pt;"><span style="color: #ffffff;"><span style="font-size: 14pt; font-family: Arial;">Introdução à Linguagem de Programação Java</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779367/preview?verifier=8a6f32f5-1da5-486c-828e-cf4f5673a053" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779367" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1; text-align: left; margin-left: -25px; z-index: 1; min-height: 40px; align-items: center;">
+<p>Tópico 4 – Estruturas de Repetição e de Dados Homogêneas</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;"><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li data-list="ordered"><span style="color: #333333;">Conhecer a finalidade das estruturas de repetição na linguagem Java;</span></li>
+<li data-list="ordered"><span style="color: #333333;">Identificar a sintaxe das estruturas for, while e do-while;</span></li>
+<li data-list="ordered"><span style="color: #333333;">Compreender o conceito de vetores como estruturas de dados homogêneas para armazenar coleções de elementos do mesmo tipo;</span></li>
+<li data-list="ordered"><span style="color: #333333;">Compreender como manipular vetores por meio das operações de criação, inicialização e iteração.</span></li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%;">
+<h4><span style="color: #196297;"><strong>Introdução</strong></span></h4>
+<p style="text-align: justify;"><span style="color: #333333;">Diversos problemas computacionais exigem que uma mesma tarefa seja executada repetidamente. Calcular a média de um conjunto de notas, processar uma lista de produtos ou percorrer os elementos de um vetor são exemplos de situações em que a repetição de instruções torna o desenvolvimento mais simples e eficiente. Em vez de escrever o mesmo trecho de código várias vezes, as linguagens de programação oferecem estruturas de repetição que permitem executar um conjunto de instruções enquanto uma determinada condição for satisfeita ou durante um número conhecido de repetições.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Figura 1</strong> – Fluxo de execução de uma estrutura de repetição</p>
+<p style="text-align: center;"><img src="https://pucminas.instructure.com/courses/290144/files/18779390/preview?verifier=0ec0ed4b-9669-4a52-aa06-b9f6371033ba" alt="Fluxograma de uma estrutura de repetição em programação. O processo inicia verificando se a condição de repetição é verdadeira. Quando a condição é verdadeira, um bloco de instruções é executado e o fluxo retorna à verificação da condição, formando um ciclo. Quando a condição se torna falsa, o programa sai do laço de repetição e segue para o término do processo." width="570" height="422" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779390" data-api-returntype="File" loading="lazy"></p>
+<p style="text-align: center;"><span>Fonte: Elaborado pelo autor (2026) a partir da interação com o ChatGPT (OpenAI, 2026).</span></p>
+<p>&nbsp;</p>
+<p style="text-align: justify;"><span style="color: #333333;">Na linguagem Java, as principais estruturas de repetição são for, while e do-while. Embora possuam características próprias, todas têm o mesmo objetivo: controlar a execução repetitiva de um bloco de instruções. A escolha da estrutura mais adequada depende das características do problema.</span></p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Estruturas de repetição em Java</div>
+<div style="padding: 20px; background: #f8fafc;">
+<p><span style="color: #333333;">O comando for é a estrutura de repetição mais utilizada quando a quantidade de repetições é conhecida previamente ou pode ser determinada antes do início da execução do laço. Sua estrutura reúne, em um único comando, a inicialização da variável de controle, a condição de repetição e a atualização dessa variável ao final de cada iteração. Essa organização torna o código mais compacto e facilita a implementação de algoritmos que percorrem intervalos numéricos ou os elementos de vetores.</span></p>
+<p><strong>Estrutura de repetição <code>for</code></strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>for (inicialização; condição; atualização) {
+
+    // bloco de instruções
+
+}</code></pre>
+<p style="text-align: justify;"><br>O comando <code>while</code> é indicado quando a continuidade da repetição depende da avaliação de uma condição lógica e não se conhece previamente o número de iterações que serão realizadas. Antes de cada execução do bloco de instruções, a condição é avaliada. Enquanto ela for verdadeira, o laço continuará sendo executado. Caso a condição seja falsa logo na primeira verificação, o bloco de instruções não será executado.<br><br></p>
+<p><strong>Estrutura de repetição <code>while</code></strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>while (condição) {
+
+    // bloco de instruções
+
+}</code></pre>
+<p style="text-align: justify;"><br>O comando <code>do-while</code> possui funcionamento semelhante ao <code>while</code>, porém a verificação da condição ocorre somente após a execução do bloco de instruções. Dessa forma, garante-se que o conjunto de instruções seja executado pelo menos uma vez, independentemente do resultado inicial da condição lógica. Essa estrutura é utilizada em situações nas quais a primeira execução deve ocorrer obrigatoriamente antes da avaliação da condição de repetição.<br><br></p>
+<p><strong>Estrutura de repetição <code>do-while</code></strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>do {
+
+    // bloco de instruções
+
+} while (condição);</code></pre>
+</div>
+</div>
+<p style="text-align: justify;"><span style="color: #333333;">&nbsp;</span></p>
+<p style="text-align: center;"><strong>Quadro 1</strong> – Principais estruturas de repetição em Java</p>
+<table style="border-collapse: collapse; width: 49.0256%; height: 277px; border-color: #d0dce6; margin-left: auto; margin-right: auto;" title="conteúdo incorporado" border="1">
+<tbody>
+<tr style="height: 65.6771px;">
+<td style="width: 28.7801%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Estrutura</strong></span></td>
+<td style="width: 71.2377%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Quando utilizar</strong></span></td>
+</tr>
+<tr style="height: 72.0139px;">
+<td style="width: 28.7801%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p><strong>for</strong></p>
+</td>
+<td style="width: 71.2377%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p>Número de repetições conhecido previamente</p>
+</td>
+</tr>
+<tr style="height: 69.7049px;">
+<td style="width: 28.7801%; height: 69.7049px; text-align: center; border-color: #a1bacd;">while</td>
+<td style="width: 71.2377%; height: 69.7049px; text-align: center; border-color: #a1bacd;">Repetição depende de uma condição avaliada antes da execução</td>
+</tr>
+<tr style="height: 73.0035px;">
+<td style="width: 28.7801%; height: 73.0035px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">do-while</td>
+<td style="width: 71.2377%; height: 73.0035px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">Repetição depende de uma condição avaliada após a primeira execução</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;"><span style="font-size: 10pt;"><strong>Fonte:</strong> Elaborado pelo autor.</span></p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p><span style="color: #333333;">Esta videoaula apresenta os principais conceitos relacionados às estruturas de repetição da linguagem Java. Serão abordadas as principais estruturas de repetição, sua sintaxe, finalidade e aplicações, além das características que diferenciam os comandos for, while e do-while. Ao longo da apresentação, pequenos trechos de código serão utilizados para ilustrar os conceitos e demonstrar sua utilização em diferentes situações.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D85176a60-f951-46d9-84b6-bb61e0c7cc80-280845" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p><span style="color: #333333;">&nbsp;</span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Em muitas aplicações, além de repetir instruções, é necessário armazenar e manipular conjuntos de informações relacionadas. Para essa finalidade, Java disponibiliza os vetores ou arranjos, estruturas de dados homogêneas capazes de armazenar coleções de elementos do mesmo tipo. Cada elemento ocupa uma posição específica, identificada por um índice, permitindo acesso direto aos dados armazenados. </span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Essa organização facilita o processamento de conjuntos de informações de maneira estruturada e eficiente.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Figura 2</strong> – Representação de um vetor com posições (índices) e elementos para armazenar números inteiros</p>
+<p style="text-align: center;"><img src="https://pucminas.instructure.com/courses/290144/files/18779394/preview?verifier=e4c455ad-c7b2-48ec-846c-33fb96cfece6" alt="Diagrama que representa um vetor com seis elementos armazenados em posições indexadas. Os índices variam de 0 a 5, e cada posição contém um valor numérico: 15, 27, 8, 42, 33 e 19. Setas indicam a correspondência entre cada índice e seu respectivo elemento, demonstrando como os valores são organizados e acessados em um vetor." width="642" height="257" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779394" data-api-returntype="File" loading="lazy"></p>
+<p style="text-align: center;"><span>Fonte: Elaborado pelo autor (2026) a partir da interação com o ChatGPT (OpenAI, 2026).</span></p>
+<p>&nbsp;</p>
+<p style="text-align: justify;"><span style="color: #333333;"><strong>Nota</strong>: Em Java, os índices de um vetor começam em zero. Assim, o primeiro elemento possui índice 0, o segundo índice 1, e assim sucessivamente.</span></p>
+<p style="text-align: justify;"><span style="color: #333333;">A manipulação de vetores envolve operações como criação, inicialização, acesso e modificação de seus elementos. A criação de um vetor consiste na definição do tipo de dado que será armazenado e da quantidade de posições disponíveis. Após sua criação, os elementos podem ser inicializados individualmente, por meio da atribuição de valores a cada posição do vetor, ou de forma simplificada, utilizando uma lista de inicialização no momento de sua declaração.</span></p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Declaração e inicialização de vetores em Java</div>
+<div style="padding: 20px; background: #f8fafc;">
+<p><strong>Criação de um vetor de números inteiros com 5 elementos</strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>int[] numeros = new int[5];</code></pre>
+<p><strong>Inicialização de um vetor por atribuição dos elementos</strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>int[] numeros = new int[5];
+
+numeros[0] = 10;
+numeros[1] = 20;
+numeros[2] = 30;
+numeros[3] = 40;
+numeros[4] = 50;</code></pre>
+<p><strong>Inicialização de um vetor por lista de inicialização</strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>int[] numeros = {10, 20, 30, 40, 50};</code></pre>
+</div>
+</div>
+<p style="text-align: justify;"><span style="color: #333333;">Após a criação e a inicialização de um vetor, frequentemente é necessário percorrer seus elementos para realizar operações como leitura, processamento ou atualização dos dados armazenados. A forma mais comum de realizar essa tarefa é utilizando o comando for, em conjunto com a propriedade length, que informa a quantidade de elementos existentes no vetor. Dessa forma, o laço pode percorrer todas as posições do vetor de maneira automática, sem que seja necessário informar explicitamente o último índice.</span></p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Percorrendo um vetor com a estrutura for</div>
+<div style="padding: 20px; background: #f8fafc;">
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>int[] numeros = {10, 20, 30, 40, 50};
+
+for (int i = 0; i &lt; numeros.length; i++) {
+
+    IO.println(numeros[i]);
+
+}</code></pre>
+</div>
+</div>
+<p style="text-align: justify;"><span style="color: #333333;"><strong>Nota</strong>: A propriedade length representa a quantidade de elementos armazenados no vetor. Como os índices começam em zero, o último elemento está localizado na posição length - 1.</span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Quando não há necessidade de utilizar o índice dos elementos durante a iteração, Java disponibiliza o comando for-each, que simplifica o percurso sequencial do vetor. Nessa estrutura, cada elemento é acessado diretamente, tornando o código mais compacto e legível. O for-each é indicado em situações nas quais se deseja apenas percorrer os elementos do vetor, sem modificar sua posição ou acessar índices específicos.</span></p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Percorrendo um vetor com a estrutura for-each</div>
+<div style="padding: 20px; background: #f8fafc;">
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>int[] numeros = {10, 20, 30, 40, 50};
+
+for (int numero : numeros) {
+
+    IO.println(numero);
+
+}</code></pre>
+</div>
+</div>
+<p style="text-align: center;"><br><strong>Quadro 2</strong> – Comparação entre for tradicional e for-each</p>
+<table style="border-collapse: collapse; width: 57.8298%; height: 206px; border-color: #d0dce6; margin-left: auto; margin-right: auto;" title="conteúdo incorporado" border="1">
+<tbody>
+<tr style="height: 65.6771px;">
+<td style="width: 28.7801%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Estrutura</strong></span></td>
+<td style="width: 71.2377%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Quando utilizar</strong></span></td>
+</tr>
+<tr style="height: 72.0139px;">
+<td style="width: 28.7801%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p><strong>for</strong></p>
+</td>
+<td style="width: 71.2377%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p>Quando é necessário acessar os índices ou controlar a posição dos elementos.</p>
+</td>
+</tr>
+<tr style="height: 69.7049px;">
+<td style="width: 28.7801%; height: 69.7049px; text-align: center; border-color: #a1bacd;">
+<p><strong>for-each</strong></p>
+</td>
+<td style="width: 71.2377%; height: 69.7049px; text-align: center; border-color: #a1bacd;">
+<p>Quando é necessário apenas percorrer os elementos do vetor de forma sequencial.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;"><span style="font-size: 10pt;"><strong>Fonte:</strong> Elaborado pelo autor.</span></p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p>Nesta videoaula serão apresentados os conceitos fundamentais relacionados aos vetores em Java, incluindo sua criação, inicialização, acesso aos elementos e formas de percorrê-los utilizando estruturas de repetição. Pequenos trechos de código serão utilizados para ilustrar esses conceitos e demonstrar sua aplicação no desenvolvimento de programas.</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 700px; height: 442px; display: inline-block;" title="01 Vetores em Java" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3Ddc710549-90d4-4447-9315-933482130314-278843%26custom_arc_show_rolling_transcript%3Dtrue%26custom_arc_start_at%3D0" width="720" height="405" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *" data-titletext="01 Vetores em Java" data-studio-resizable="true" data-studio-tray-enabled="true" data-studio-convertible-to-link="true"></iframe></p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p>Nesta videoaula será desenvolvido um programa em Java de forma prática, demonstrando a utilização das estruturas de repetição e dos vetores na resolução de um problema computacional. Durante a implementação serão aplicados os conceitos apresentados anteriormente, permitindo compreender como esses recursos podem ser combinados para desenvolver programas mais organizados e eficientes.</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3Dc1b82ed8-8990-4971-9520-bf045a867af2-281007" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p>&nbsp;</p>
+<p style="text-align: justify;"><span style="color: #333333;">As estruturas de repetição e os vetores constituem recursos essenciais da programação. Enquanto as estruturas de repetição permitem automatizar tarefas repetitivas, os vetores possibilitam organizar e manipular conjuntos de dados de forma estruturada. </span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Em conjunto, esses recursos estão presentes em grande parte das aplicações computacionais e representam fundamentos importantes para o desenvolvimento de programas em Java.</span></p>
+<p>&nbsp;</p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;"><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292901405264265568" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;"><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;"></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

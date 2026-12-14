@@ -1,0 +1,102 @@
+
+<abstract>
+Pacote
+- codigo:int
+- pesoKG:double
++ calcularCustoBase()*:double
+
+
+PacoteComum ext Pacote
+- CUSTO:double = 10.00
++ calcularCustoBase():double
+
+
+PacoteFragil ext Pacote
+- CUSTO:double = 15.00
+- FIXO:double = 50
+- seguro:boolean
++ calcularCustoBase():double
+
+
+ Entrega
+- rastreio: int
+- pacote: Pacote
+- distanciaKm: double
+- prioridade: EPriodidade
+- tarifa:ITarifa
++ mudarTarifa(tarifa ITarifa):void
++ compareTo(outra:Entrega):int
++ valorFinal():double
+
+
+<interface>
+Comparable<Entrega>
++compareTo(outra:Entrega):int
+
+EPriodidade
+NORMAL(0.0),RAPIDA(0.25),URGENTE(0.60)
+- frete:double
++ getFrete():double
+
+<interface>
+ITarifa
++ calcularTarifa(distanciaKm double, valorFinal:double):double
+ 
+
+TPadrao
+- ADICIONAL:double=0.50
++ calcularTarifa(distanciaKm double, valorFinal:double):double
+
+
+TCorporativa
+- ADICIONAL:double=0.30
+- LIMITEKM: double=500
+- DESCONTO: double=0.10
++ calcularTarifa(distanciaKm double,valorFinal:double):double
+
+
+Transportadora
+- noma:String
+- entregas:List<Entrega>
++ buscarEntrega(rastreio: int):Entrega
++ receitaTotal():double
+
+
+---------------------------------
+ Um hospital gerencia internações de pacientes em diferentes alas. 
+ 
+ Toda ala possui código (positivo) 
+ e diária base (positiva),
+ 
+  podendo ser AlaComum (sem acréscimo) ou 
+  AlaUTI (acrescenta R$ 350,00 por dia se possuir monitoramento contínuo). 
+  
+  Além disso, cada leito possui um tipo:
+   ENFERMARIA (sem taxa), 
+   APARTAMENTO (+30% na diária) 
+   ou SUITE (+60% na diária).  
+
+   <enum>
+   ELeito
+   ENFERMARIA(0.0),APARTAMENTO(0.30),SUITE(0.60)
+   - taxa:double
+   + getTaxa():double
+   
+   Cada internação possui número (positivo),
+    paciente (nome não vazio),
+     ala, 
+     tipo de leito,
+      quantidade de dias
+      , um indicador se já teve alta (boolean),
+       e um convênio médico 
+       
+       que define o desconto sobre o valor total: 
+       Particular (0%), 
+       Empresarial (25%) 
+       ou Idoso (40%, mas se passar de 10 dias o desconto sobe para 50%). 
+       
+       O paciente pode alterar seu convênio durante a internação, antes da alta. 
+       
+       As internações são ordenáveis naturalmente pelo número. 
+       
+       O hospital mantém todas as internações para emitir relatórios ordenados e calcular o faturamento total.

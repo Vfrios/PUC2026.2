@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 6 – Da Análise de Requisitos à Modelagem de Classes</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 6 – Da Análise de Requisitos à Modelagem de Classes</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-6-da-analise-de-requisitos-a-modelagem-de-classes">https://pucminas.instructure.com/courses/290144/pages/topico-6-da-analise-de-requisitos-a-modelagem-de-classes</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18657939/preview?verifier=1cd42c97-80fe-404b-9776-4c9c47e1ee42" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657939" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor=""><span style="font-size: 18pt;"><span style="color: #ffffff;" data-darkreader-inline-color=""><span style="font-size: 14pt; font-family: Arial;">Projeto Modular e Qualidade de Código</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor="">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; position: relative; border: 3px solid #005480;" data-darkreader-inline-border-top="" data-darkreader-inline-border-right="" data-darkreader-inline-border-bottom="" data-darkreader-inline-border-left="" data-darkreader-inline-bgcolor=""><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657933/preview?verifier=0cd7b9f1-e88f-47b1-86ca-90fd626b911e" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657933" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1; text-align: left; margin-left: -25px; z-index: 1; min-height: 40px; align-items: center; position: relative;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor="" data-darkreader-inline-color="">
+<p>Tópico 6 – Da Análise de Requisitos à Modelagem de Classes</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;" data-darkreader-inline-border-bottom="" data-darkreader-inline-border-top="" data-darkreader-inline-bgcolor="">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;" data-darkreader-inline-color=""><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;" data-darkreader-inline-color="">Compreender como requisitos funcionais influenciam a modelagem de sistemas orientados a objetos;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;" data-darkreader-inline-color="">Identificar classes, responsabilidades e relacionamentos a partir da análise de requisitos;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;" data-darkreader-inline-color="">Compreender o uso dos Cartões CRC como ferramenta de apoio à modelagem orientada a objetos;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;" data-darkreader-inline-color="">Reconhecer como princípios de modularidade, coesão e acoplamento contribuem para a construção de projetos mais organizados e fáceis de manter.</span></li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%; text-align: justify;" data-darkreader-inline-bgcolor="">
+<h4><span style="color: #196297;" data-darkreader-inline-color=""><strong>Introdução</strong></span></h4>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Ao iniciar o desenvolvimento de um sistema orientado a objetos, uma pergunta importante surge: de onde vêm as classes do sistema? Será que elas aparecem automaticamente? Existe alguma regra que define quantas classes devem existir em um projeto? Ou alguém simplesmente decide isso de forma arbitrária? </span></p>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Durante a análise de requisitos, são identificadas informações importantes sobre o comportamento do sistema, os dados manipulados, os atores envolvidos e as responsabilidades que cada componente deverá assumir. A partir dessas informações, é possível começar a identificar classes candidatas, seus atributos, métodos e relacionamentos.</span></p>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Nesse processo, princípios estudados anteriormente, como coesão, acoplamento, encapsulamento e abstração, tornam-se fundamentais. Uma boa modelagem não consiste apenas em criar várias classes, mas em organizar corretamente as responsabilidades do sistema para construir soluções mais modulares, reutilizáveis e fáceis de manter.</span></p>
+<div style="float: left; margin: 10px 20px 10px 0; text-align: left;">
+<p><img role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657943/preview?verifier=0c64338f-557f-43ed-ad72-89f3614f4ac0" alt="" width="286" height="216" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657943" data-api-returntype="File" loading="lazy"></p>
+</div>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Imagine, por exemplo, o desenvolvimento de um sistema acadêmico. Ao analisar os requisitos, podem surgir elementos como Aluno, Professor, Disciplina e Matrícula. Considere também que seja necessário um método para imprimir uma relação com as notas dos alunos em uma determinada disciplina. Em qual classe esse método deve ser implementado, ou seja, qual classe é responsável por esse comportamento? Quais classes colaboram para a impressão desse relatório? Essas decisões fazem parte do processo de modelagem.</span></p>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Para auxiliar nessa atividade, existem diferentes técnicas e ferramentas utilizadas na Engenharia de Software. Entre elas, destacam-se os Cartões CRC (Class, Responsibility and Collaboration), utilizados para identificar classes, definir suas responsabilidades e compreender como os componentes colaboram entre si dentro do sistema.</span></p>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Os Cartões CRC permitem discutir o design de forma simples e visual, favorecendo a organização das responsabilidades e a identificação de possíveis problemas de modularidade ainda nas etapas iniciais do projeto. Além disso, essa abordagem ajuda a transformar requisitos em uma estrutura mais concreta de classes e relacionamentos.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div style="background-color: #eef6fb; padding: 25px; text-align: justify; border: 1px solid #d1e3f0;" title="conteúdo incorporado">
+<p style="margin: 0; color: #196297; margin-bottom: 10px;"><span style="color: #333333;">Ao longo deste tópico, o objetivo é compreender que a qualidade de software envolve tanto aspectos percebidos externamente quanto características internas da implementação. Mais do que fazer um sistema funcionar, o desafio está em projetá-lo de forma que continue funcionando bem, mesmo quando precisar ser modificado e evoluído.</span></p>
+</div>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;" data-darkreader-inline-color=""><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;" data-darkreader-inline-border-top="" data-darkreader-inline-border-right="" data-darkreader-inline-border-bottom="" data-darkreader-inline-border-left=""><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;" data-darkreader-inline-color="">Nesta videoaula, você compreenderá como requisitos funcionais podem auxiliar na identificação de classes, responsabilidades e relacionamentos em sistemas orientados a objetos. Além disso, serão apresentados os Cartões CRC (Classe, Responsabilidade e Colaboração) como ferramenta de apoio à modelagem orientada a objetos, permitindo organizar responsabilidades e identificar colaborações entre os componentes do sistema. Ao final da videoaula, você será capaz de reconhecer como requisitos influenciam diretamente a modelagem de classes em projetos modulares.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D998a16b7-bd27-496a-b1ef-6e2a19d65b72-280369" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p style="text-align: center;">&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;" data-darkreader-inline-color=""><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;" data-darkreader-inline-border-top="" data-darkreader-inline-border-right="" data-darkreader-inline-border-bottom="" data-darkreader-inline-border-left=""><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;" data-darkreader-inline-color="">Nesta videoaula, será desenvolvido um exemplo prático demonstrando como requisitos podem ser transformados em classes e como estabelecer os relacionamentos entre essas classes, representando-os em Diagramas de Classes. Para esse processo de transformação de requisitos em modelagem orientada a objetos, serão utilizados os Cartões CRC. Ao final da videoaula, você será capaz de transformar requisitos em um projeto modular e organizado.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D476783f4-4689-450f-95b8-04e043b753f8-280373" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p>&nbsp;</p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor=""><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;" data-darkreader-inline-color="">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;" data-darkreader-inline-bgcolor="">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292884844701840888" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;" data-darkreader-inline-color=""><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;" data-darkreader-inline-bgcolor="">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor=""></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

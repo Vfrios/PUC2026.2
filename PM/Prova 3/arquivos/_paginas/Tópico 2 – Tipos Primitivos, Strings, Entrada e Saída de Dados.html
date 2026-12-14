@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 2 – Tipos Primitivos, Strings, Entrada e Saída de Dados</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 2 – Tipos Primitivos, Strings, Entrada e Saída de Dados</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-2-tipos-primitivos-strings-entrada-e-saida-de-dados">https://pucminas.instructure.com/courses/290144/pages/topico-2-tipos-primitivos-strings-entrada-e-saida-de-dados</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18779374/preview?verifier=2933e78b-975d-4966-80a9-1a99e043fbc2" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779374" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;"><span style="font-size: 18pt;"><span style="color: #ffffff;"><span style="font-size: 14pt; font-family: Arial;">Introdução à Linguagem de Programação Java</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779367/preview?verifier=8a6f32f5-1da5-486c-828e-cf4f5673a053" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779367" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1; text-align: left; margin-left: -25px; z-index: 1; min-height: 40px; align-items: center;">
+<p>Tópico 2 – Tipos Primitivos, Strings, Entrada e Saída de Dados</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;"><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li>Conhecer a estrutura básica de um programa Java e o processo de compilação e execução de programas;</li>
+<li>Identificar os tipos primitivos da linguagem Java e suas principais aplicações;</li>
+<li>Conhecer os principais métodos da classe String e das classes de entrada e saída de dados;</li>
+<li>Compreender o processo de leitura e escrita de dados em programas Java utilizando o console.</li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%;">
+<h4><span style="color: #196297;"><strong>Introdução</strong></span></h4>
+<p style="text-align: justify;"><span style="color: #333333;">O desenvolvimento de qualquer aplicação em Java tem início com a criação de um programa que segue uma estrutura básica. Tradicionalmente, essa estrutura é apresentada por meio de um programa conhecido como Hello World.</span></p>
+<div class="reflexao-title" title="conteúdo incorporado">
+<div style="background: #d0dce6; padding: 28px; margin: 40px 0px; border-radius: 12px; font-family: 'Segoe UI', Arial, sans-serif; border: 2px dashed #0e3a5b;" title="conteúdo incorporado">
+<div style="font-size: 16px; color: #0e3a5b; margin-bottom: 12px;"><span style="color: #333333;">Embora seu objetivo seja apenas exibir uma <strong>mensagem na tela</strong>, esse programa representa o primeiro contato com a linguagem e permite compreender aspectos fundamentais do processo de desenvolvimento, como a escrita do código-fonte, a compilação e a execução de programas. </span></div>
+</div>
+</div>
+<p style="text-align: justify;"><span style="color: #333333;">Além disso, sua construção possibilita conhecer a estrutura básica de um programa Java, que servirá de base para o desenvolvimento de outras aplicações.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Programa Hello World em Java</div>
+<div style="padding: 20px; background: #f8fafc;">
+<p><strong>Estrutura tradicional</strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>public class HelloWorld {
+
+    public static void main(String[] args) {
+
+        System.out.println("Hello, World!");
+
+    }
+
+}</code></pre>
+<p style="margin-top: 20px;"><strong>Estrutura simplificada (JDK 25)</strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>void main() {
+
+    System.out.println("Hello, World!");
+
+}</code></pre>
+</div>
+</div>
+<p style="text-align: justify;"><span style="color: #333333;"><br>Observa-se que ambos os programas produzem exatamente o mesmo resultado: imprimir o texto <strong>“Hello World”</strong> no console (tela). A principal diferença está na forma de escrita do código. Enquanto a estrutura tradicional exige a declaração explícita da classe e do método <strong><em>main</em></strong>, a estrutura simplificada, introduzida nas versões mais recentes da linguagem, reduz a quantidade de código necessária para programas introdutórios. </span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Nesta Unidade Digital de Aprendizagem será utilizada essa estrutura simplificada, por favorecer o aprendizado dos conceitos fundamentais da programação. Posteriormente, a estrutura tradicional também será apresentada, permitindo compreender como os programas Java são organizados em aplicações reais.</span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Todo programa manipula informações, e essas informações precisam ser representadas de forma adequada. Para isso, Java disponibiliza um conjunto de tipos primitivos destinados ao armazenamento de valores numéricos, caracteres e valores lógicos. A escolha do tipo mais adequado influencia a forma como os dados são armazenados e processados, sendo um dos primeiros conceitos que devem ser compreendidos durante o aprendizado da linguagem.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Quadro 1</strong> – Tipos primitivos da linguagem Java e suas principais características</p>
+<table style="border-collapse: collapse; width: 89.6177%; height: 628.847px; border-color: #d0dce6; margin-left: auto; margin-right: auto;" title="conteúdo incorporado" border="1">
+<tbody>
+<tr style="height: 33.316px;">
+<td style="width: 13.1486%; height: 33.316px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Categoria</strong></span></td>
+<td style="width: 9.11081%; height: 33.316px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Tipo</strong></span></td>
+<td style="width: 29.4031%; height: 33.316px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Representa</strong></span></td>
+<td style="width: 18.6378%; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd; height: 33.316px;"><span style="color: #ffffff; font-size: 14pt;"><strong>Exemplo</strong></span></td>
+<td style="width: 29.7116%; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd; height: 33.316px;"><span style="color: #ffffff; font-size: 14pt;"><strong>Exemplo de uso</strong></span></td>
+</tr>
+<tr style="height: 77.1181px;">
+<td style="width: 13.1486%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p><strong>Inteiro</strong></p>
+</td>
+<td style="width: 9.11081%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>byte</p>
+</td>
+<td style="width: 29.4031%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>Inteiros de pequeno porte</p>
+</td>
+<td style="width: 18.6378%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>10</p>
+</td>
+<td style="width: 29.7116%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>Idade em anos, quantidade de dias da semana</p>
+</td>
+</tr>
+<tr style="height: 53.1076px;">
+<td style="width: 13.1486%; border-color: #a1bacd; text-align: center; height: 53.1076px;">
+<p><strong>Inteiro</strong></p>
+</td>
+<td style="width: 9.11081%; border-color: #a1bacd; text-align: center; height: 53.1076px;">
+<p>short</p>
+</td>
+<td style="width: 29.4031%; border-color: #a1bacd; text-align: center; height: 53.1076px;">
+<p>Inteiros de pequeno porte</p>
+</td>
+<td style="width: 18.6378%; border-color: #a1bacd; text-align: center; height: 53.1076px;">
+<p>250</p>
+</td>
+<td style="width: 29.7116%; border-color: #a1bacd; text-align: center; height: 53.1076px;">
+<p>Número de alunos de uma turma</p>
+</td>
+</tr>
+<tr style="height: 77.1181px;">
+<td style="width: 13.1486%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p><strong>Inteiro</strong></p>
+</td>
+<td style="width: 9.11081%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>int</p>
+</td>
+<td style="width: 29.4031%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>Inteiros</p>
+</td>
+<td style="width: 18.6378%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>1500</p>
+</td>
+<td style="width: 29.7116%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>Quantidade de habitantes, estoque de produtos</p>
+</td>
+</tr>
+<tr style="height: 77.1181px;">
+<td style="width: 13.1486%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p><strong>Inteiro</strong></p>
+</td>
+<td style="width: 9.11081%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p>long</p>
+</td>
+<td style="width: 29.4031%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p>Inteiros de grande porte</p>
+</td>
+<td style="width: 18.6378%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p>9000000000L</p>
+</td>
+<td style="width: 29.7116%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p>População mundial, número de registros em um banco de dados</p>
+</td>
+</tr>
+<tr style="height: 77.1181px;">
+<td style="width: 13.1486%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p><strong>Real</strong></p>
+</td>
+<td style="width: 9.11081%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>float</p>
+</td>
+<td style="width: 29.4031%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>Números reais de precisão simples</p>
+</td>
+<td style="width: 18.6378%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>3.14f</p>
+</td>
+<td style="width: 29.7116%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>Medições com menor precisão, coordenadas gráficas</p>
+</td>
+</tr>
+<tr style="height: 77.1181px;">
+<td style="width: 13.1486%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p><strong>Real</strong></p>
+</td>
+<td style="width: 9.11081%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p>double</p>
+</td>
+<td style="width: 29.4031%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p>Números reais de dupla precisão</p>
+</td>
+<td style="width: 18.6378%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p>3.14159265</p>
+</td>
+<td style="width: 29.7116%; border-color: #a1bacd; text-align: center; height: 77.1181px;">
+<p>Temperaturas, distâncias e cálculos científicos</p>
+</td>
+</tr>
+<tr style="height: 77.1181px;">
+<td style="width: 13.1486%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p><strong>Caractere</strong></p>
+</td>
+<td style="width: 9.11081%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>char</p>
+</td>
+<td style="width: 29.4031%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>Um único caractere Unicode</p>
+</td>
+<td style="width: 18.6378%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>'A'</p>
+</td>
+<td style="width: 29.7116%; border-color: #a1bacd; background-color: #d0dce6; text-align: center; height: 77.1181px;">
+<p>Inicial de um nome, opção digitada em um menu</p>
+</td>
+</tr>
+<tr style="height: 79.7153px;">
+<td style="width: 13.1486%; border-color: #a1bacd; text-align: center; height: 79.7153px;">
+<p><strong>Lógico</strong></p>
+</td>
+<td style="width: 9.11081%; border-color: #a1bacd; text-align: center; height: 79.7153px;">
+<p>boolean</p>
+</td>
+<td style="width: 29.4031%; border-color: #a1bacd; text-align: center; height: 79.7153px;">
+<p>Valores verdadeiro ou falso</p>
+</td>
+<td style="width: 18.6378%; border-color: #a1bacd; text-align: center; height: 79.7153px;">
+<p>true</p>
+</td>
+<td style="width: 29.7116%; border-color: #a1bacd; text-align: center; height: 79.7153px;">
+<p>Verificar se um usuário está autenticado ou se um arquivo existe</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;"><span style="font-size: 10pt;"><strong>Fonte:</strong> Elaborado pelo autor.</span></p>
+<p style="text-align: justify;"><span style="color: #333333;"><br>Além dos tipos primitivos, Java oferece diversas classes que facilitam a manipulação de dados. Entre elas, destaca-se a classe <strong>String</strong>, utilizada para representar e manipular textos. Embora seja amplamente empregada para armazenar sequências de caracteres, String não é um tipo primitivo, mas uma classe da biblioteca padrão de Java. </span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Operações como obter o tamanho de um texto, comparar cadeias de caracteres, extrair trechos e converter letras maiúsculas e minúsculas são frequentes no desenvolvimento de aplicações e ilustram a importância dessa classe no <strong>cotidiano da programação</strong>.</span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Outro aspecto fundamental é a interação entre o programa e o usuário. Em aplicações executadas no console, essa comunicação ocorre por meio da entrada e da saída de dados. Enquanto a saída permite apresentar mensagens e resultados, a entrada possibilita receber informações fornecidas pelo usuário durante a execução do programa. </span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Em Java, essa interação pode ser realizada por diferentes classes, entre elas Scanner e IO, que oferecem mecanismos para leitura de dados pelo teclado e contribuem para a construção de programas interativos.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Figura 1</strong> – Etapas básicas de processamento de um programa Java</p>
+<p style="text-align: center;"><img src="https://pucminas.instructure.com/courses/290144/files/18779393/preview?verifier=5179ece6-f79c-4808-8100-acef18680ff8" alt="Diagrama do fluxo básico de entrada, processamento e saída de dados em um programa Java. O usuário fornece informações por meio do teclado, que são recebidas na etapa de entrada utilizando classes como Scanner ou IO. Os dados passam pelo processamento, onde variáveis, operações e expressões realizam os cálculos necessários. Em seguida, os resultados são enviados para a saída, exibidos ao usuário por comandos como System.out.print e System.out.println no console." width="963" height="481" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779393" data-api-returntype="File" loading="lazy"></p>
+<p style="text-align: center;"><span>Fonte: Elaborado pelo autor (2026) a partir da interação com o ChatGPT (OpenAI, 2026).</span></p>
+<p style="text-align: center;">&nbsp;</p>
+<p style="text-align: justify;"><span style="color: #333333;">Os conceitos apresentados neste tópico constituem a base para a construção de programas em Java. A utilização dos tipos primitivos, da manipulação de textos e dos mecanismos de entrada e saída de dados permite desenvolver aplicações capazes de receber informações, processá-las e apresentar resultados ao usuário. Esses elementos estão presentes na maioria das aplicações computacionais e representam os fundamentos da interação entre programas e usuários.</span></p>
+<p style="text-align: left;">&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p>Esta videoaula apresenta os principais conceitos necessários para a construção dos primeiros programas em Java. Serão abordados a estrutura básica de um programa, os principais tipos de dados da linguagem, os mecanismos de entrada e saída de dados pelo console e o processo de compilação e execução de programas. Ao longo da apresentação, exemplos de código serão utilizados para ilustrar os conceitos e facilitar a compreensão de sua aplicação no desenvolvimento de software.</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3De1dee26b-28dd-4c38-b993-185822fb57d5-280843" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D1e3ac68e-f72c-4e49-844c-d8f07603b7ae-280842" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D6e81ca58-d185-4f7e-a231-38d4bdaae1ba-280846" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p>Nesta videoaula será realizada a construção de um programa em Java de forma prática, demonstrando todas as etapas do desenvolvimento, desde a escrita do código até sua compilação e execução. Durante a implementação serão aplicados os conceitos apresentados anteriormente, incluindo a utilização de tipos de dados e dos mecanismos de entrada e saída de dados, proporcionando uma visão integrada do processo de desenvolvimento de programas na linguagem Java.</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 700px; height: 442px; display: inline-block;" title="02 Desenvolvendo o Primeiro Programa em Java" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D1f4b6422-8bae-4863-8c33-d74bea8fe589-278704%26custom_arc_show_rolling_transcript%3Dtrue%26custom_arc_start_at%3D0" width="720" height="405" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *" data-titletext="02 Desenvolvendo o Primeiro Programa em Java" data-studio-resizable="true" data-studio-tray-enabled="true" data-studio-convertible-to-link="true"></iframe></p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;"><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292901403973960398" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;"><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;"></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

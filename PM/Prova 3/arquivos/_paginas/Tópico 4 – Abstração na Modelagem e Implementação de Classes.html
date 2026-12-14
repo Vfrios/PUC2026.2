@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 4 – Abstração na Modelagem e Implementação de Classes</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 4 – Abstração na Modelagem e Implementação de Classes</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-4-abstracao-na-modelagem-e-implementacao-de-classes">https://pucminas.instructure.com/courses/290144/pages/topico-4-abstracao-na-modelagem-e-implementacao-de-classes</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18657939/preview?verifier=1cd42c97-80fe-404b-9776-4c9c47e1ee42" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657939" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;"><span style="font-size: 18pt;"><span style="color: #ffffff;"><span style="font-size: 14pt; font-family: Arial;">Projeto Modular e Qualidade de Código</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657933/preview?verifier=0cd7b9f1-e88f-47b1-86ca-90fd626b911e" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657933" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1 1 0%; text-align: left; margin-left: -25px; min-height: 40px; align-items: center; position: relative; z-index: 1;">
+<p>Tópico 4 – Abstração na Modelagem e Implementação de Classes</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;"><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Compreender o conceito de abstração na programação orientada a objetos;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Identificar como a abstração simplifica o uso e a comunicação entre componentes de software;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Reconhecer como interfaces públicas e contratos de uso contribuem para o desenvolvimento de sistemas modulares.</span></li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%; text-align: justify;">
+<h4><span style="color: #196297;"><strong>Introdução</strong></span></h4>
+<div style="float: left; margin: 10px 20px 10px 0; text-align: left;">
+<p><img role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657949/preview?verifier=7189ba8d-9645-4a08-8ea2-e9e6046bc640" alt="" width="351" height="179" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657949" data-api-returntype="File" loading="lazy"></p>
+</div>
+<p><span style="color: #333333;">A Programação Orientada a Objetos utiliza diferentes princípios para reduzir a complexidade dos sistemas e facilitar sua organização. Entre esses princípios, a abstração possui um papel fundamental ao permitir que os componentes de software sejam utilizados sem que seja necessário conhecer todos os detalhes de sua implementação interna.</span></p>
+<p><span style="color: #333333;">Embora esteja relacionada ao encapsulamento, a abstração possui um objetivo diferente. Enquanto o encapsulamento busca proteger os dados e controlar o acesso ao estado interno dos objetos, a abstração procura destacar apenas as características e comportamentos relevantes para o uso de uma classe, ocultando detalhes desnecessários para quem a utiliza.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div id="box-destaque" style="background-color: #ffffff; padding: 1%; text-align: justify; border: 2px solid #196297;">
+<div id="box-imagem-texto" style="padding-bottom: 1px; text-align: justify;"><img style="float: left; margin-top: 8px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657946/download?verifier=36c180d1-d04e-41eb-aea6-c4926a067b81" alt="" width="75" height="75" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657946" data-api-returntype="File" loading="lazy">
+<div id="texto" style="padding-left: 90px; padding-right: 10px; text-align: justify; padding-top: 2px;">
+<p><span style="color: #333333;">Na prática, a abstração permite tratar uma classe como uma “caixa preta”. O usuário da classe precisa saber o que ela faz, mas não necessariamente como ela faz. Nesse contexto, a assinatura de um método desempenha um papel importante, pois define como o método deve ser utilizado, indicando seu nome, parâmetros e valor de retorno, sem expor sua implementação interna.</span></p>
+</div>
+</div>
+</div>
+<p><span style="color: #333333;"><br>Você já utilizou métodos como System.out.println() em Java ou printf() na linguagem C? Em geral, utilizamos esses recursos sem conhecer os detalhes de sua implementação interna. Sabemos como utilizá-los e qual comportamento esperar, mas não como foram desenvolvidos internamente. Esse é um exemplo prático de abstração no desenvolvimento de software.</span></p>
+<p><span style="color: #333333;">Além de simplificar o uso das classes, a abstração favorece a modularidade e reduz o impacto de mudanças internas no sistema. Uma implementação pode ser alterada sem modificar a forma como outros componentes interagem com ela, desde que sua interface pública permaneça consistente.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div style="background-color: #eef6fb; padding: 25px; text-align: justify; border: 1px solid #d1e3f0;" title="conteúdo incorporado">
+<p style="margin: 0; color: #196297; margin-bottom: 10px;"><span style="color: #333333;">Ao longo deste tópico, serão utilizados exemplos em Java para demonstrar como a abstração pode ser aplicada por meio de métodos públicos, interfaces e classes abstratas. Mais do que compreender recursos da linguagem, o objetivo será perceber como a abstração contribui para a construção de sistemas mais organizados, flexíveis e fáceis de evoluir.</span></p>
+</div>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;">Nesta videoaula, você compreenderá o conceito de abstração e como ele contribui para reduzir a complexidade em sistemas orientados a objetos. Serão discutidas as diferenças entre abstração e encapsulamento, além da ideia de tratar classes como “caixas pretas”, focando no que elas fazem em vez de como são implementadas. Também será apresentada a importância da assinatura de métodos na definição da forma de utilização de uma classe. Ao final da videoaula, você será capaz de reconhecer como a abstração simplifica a modelagem e a comunicação entre componentes de software.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3Dc28b4513-5eae-4773-a770-a57f47b4ede9-279645" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;">Nesta videoaula, serão utilizados exemplos em Java para demonstrar como a abstração pode ser aplicada por meio de interfaces, métodos públicos e classes abstratas. Além disso, serão discutidas situações em que a definição de contratos de uso favorece a modularidade e permite utilizar componentes sem conhecer seus detalhes internos de implementação. Ao final da videoaula, você compreenderá como a abstração contribui para a construção de sistemas mais flexíveis, reutilizáveis e fáceis de manter.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D325ef9c4-0bb1-4189-a25d-2e411b77d1e2-279647" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p>&nbsp;</p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;"><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292884844273763768" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;"><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;"></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

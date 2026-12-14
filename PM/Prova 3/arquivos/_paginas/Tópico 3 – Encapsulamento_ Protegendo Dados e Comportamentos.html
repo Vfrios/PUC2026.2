@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 3 – Encapsulamento: Protegendo Dados e Comportamentos</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 3 – Encapsulamento: Protegendo Dados e Comportamentos</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-3-encapsulamento-protegendo-dados-e-comportamentos">https://pucminas.instructure.com/courses/290144/pages/topico-3-encapsulamento-protegendo-dados-e-comportamentos</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18657939/preview?verifier=1cd42c97-80fe-404b-9776-4c9c47e1ee42" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657939" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;"><span style="font-size: 18pt;"><span style="color: #ffffff;"><span style="font-size: 14pt; font-family: Arial;">Projeto Modular e Qualidade de Código</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657933/preview?verifier=0cd7b9f1-e88f-47b1-86ca-90fd626b911e" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657933" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1 1 0%; text-align: left; margin-left: -25px; min-height: 40px; align-items: center; position: relative; z-index: 1;">
+<p>Tópico 3 – Encapsulamento: Protegendo Dados e Comportamentos</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;"><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Compreender o conceito de encapsulamento na programação orientada a objetos;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Identificar como os modificadores de acesso controlam o uso de atributos e métodos em uma classe;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Compreender como o encapsulamento contribui para a integridade dos dados e para a manutenção do software.</span></li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%; text-align: justify;">
+<h4><span style="color: #196297;"><strong>Introdução</strong></span></h4>
+<div style="float: right; margin: 10px 0 10px 20px; text-align: right;">
+<p><img role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657944/preview?hidden=1&amp;verifier=f8307cc8-3429-4bea-947d-ac71a558f0df" alt="" width="277" height="211" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657944" data-api-returntype="File" loading="lazy"></p>
+</div>
+<p><span style="color: #333333;">A Programação Orientada a Objetos é baseada em princípios que auxiliam na construção de sistemas mais organizados, reutilizáveis e fáceis de manter. Entre esses princípios, o encapsulamento ocupa um papel fundamental ao permitir que dados e comportamentos sejam agrupados e protegidos dentro de uma classe.</span></p>
+<p><span style="color: #333333;">Ao desenvolver sistemas orientados a objetos, é comum criar classes que representam entidades do domínio da aplicação, armazenando dados e comportamentos relacionados. No entanto, permitir que qualquer parte do sistema tenha acesso irrestrito aos dados internos de uma classe pode gerar inconsistências, dificultar a manutenção e comprometer a qualidade do software.</span></p>
+<p><span style="color: #333333;">O encapsulamento consiste em agrupar dados e comportamentos dentro de uma classe, controlando cuidadosamente como essas informações podem ser acessadas e modificadas. Em vez de permitir alterações diretas nos atributos internos de um objeto, a própria classe passa a definir regras e comportamentos responsáveis por proteger seu estado interno.</span></p>
+<p>&nbsp;</p>
+<div id="box-destaque" style="background-color: #ffffff; padding: 1%; text-align: justify; border: 2px solid #196297;">
+<div id="box-imagem-texto" style="padding-bottom: 1px; text-align: justify;"><img style="float: left; margin-top: 8px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657946/download?verifier=36c180d1-d04e-41eb-aea6-c4926a067b81" alt="" width="75" height="75" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657946" data-api-returntype="File" loading="lazy">
+<div id="texto" style="padding-left: 90px; padding-right: 10px; text-align: justify; padding-top: 2px;">
+<p><span style="color: #333333;">Na prática, isso significa que determinados atributos podem ser ocultados do restante do sistema por meio de modificadores de acesso, como private, enquanto métodos públicos controlam a forma correta de interação com o objeto. Dessa maneira, o código externo utiliza a classe sem precisar conhecer detalhes de sua implementação interna.</span></p>
+</div>
+</div>
+</div>
+<p><span style="color: #333333;"><br>Esse princípio traz diversas vantagens para o desenvolvimento de software. Uma delas é a proteção da integridade dos dados. Imagine, por exemplo, uma classe responsável por representar uma conta bancária. Permitir alterações diretas no saldo da conta poderia gerar valores inválidos ou inconsistentes. Com o encapsulamento, a própria classe pode definir regras para depósitos, saques e validações.</span></p>
+<p><span style="color: #333333;">Além disso, o encapsulamento reduz o impacto de mudanças internas no sistema. Uma classe pode modificar sua implementação sem afetar outras partes da aplicação, desde que sua interface pública permaneça consistente. Isso favorece a manutenção, a evolução do software e a construção de sistemas mais modulares.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div style="background-color: #eef6fb; padding: 25px; text-align: justify; border: 1px solid #d1e3f0;" title="conteúdo incorporado">
+<p style="margin: 0; color: #196297; margin-bottom: 10px;"><span style="color: #333333;">Ao longo deste tópico, serão utilizados exemplos em Java para demonstrar como aplicar modificadores de acesso, organizar atributos e métodos e proteger o estado interno dos objetos. Mais do que aprender aspectos sintáticos da linguagem, o objetivo será entender como o encapsulamento contribui para a qualidade, a segurança e a manutenção do software.</span></p>
+</div>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;">Nesta videoaula, você compreenderá o encapsulamento como um dos princípios fundamentais da Programação Orientada a Objetos e como ele contribui para a modularidade em sistemas de software. Serão apresentados exemplos em Java utilizando modificadores de acesso, como private e public, demonstrando como atributos e métodos podem ter seu acesso controlado. Ao longo da aula, você entenderá como o encapsulamento protege o estado interno dos objetos e reduz o acesso indevido aos dados da aplicação. Ao final da videoaula, você será capaz de identificar como o controle de acesso contribui para a construção de sistemas mais seguros e organizados.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D962b1e6f-35f6-477f-9ee4-6a6ca251f21b-279646" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p style="text-align: center;">&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;">Nesta videoaula, serão apresentados exemplos práticos em Java que demonstram como o encapsulamento contribui para a integridade dos dados e para a manutenção do software. Serão discutidas situações em que o acesso direto aos atributos pode gerar inconsistências e como métodos públicos permitem controlar corretamente as alterações no estado dos objetos. Além disso, você compreenderá como a ocultação de implementação reduz o impacto de mudanças internas e favorece a construção de sistemas mais modulares e fáceis de evoluir. Ao final da videoaula, você será capaz de reconhecer como o encapsulamento contribui para a qualidade e a sustentabilidade do software.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D2e396ecd-73f5-448c-98a4-1dcc338c84af-279649" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p>&nbsp;</p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;"><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292884844083498218" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;"><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;"></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

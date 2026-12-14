@@ -1,0 +1,16 @@
+=== Informações importantes ===
+Repositório da disciplina no GitHub: https://github.com/joaocaram/ProgramacaoModular
+Plano de ensino (em breve): https://pucminas.instructure.com/courses/290142
+
+=== 🍕Xulambs Pizza🍕 ===
+Repositório-base para o sistema Xulambs Pizza: https://github.com/DisciplinasProgramacao/ProgMod_XulambsFoods26-2
+
+=== Exercícios semanais em papel ===
+Guia de solução ES06 (código com Pedido) : https://github.com/DisciplinasProgramacao/ProgMod_XulambsFoods26-2
+
+=== Trabalho Prático ===
+Link para planilha de grupos: https://pucminasedu-my.sharepoint.com/personal/305013_pucminas_edu_br/_layouts/15/guestaccess.aspx?share=IQAl31Ypi8wgR6IF7%5FY1ZfO0ASiNFHGNrNsAE4TBbxMkDwQ
+Link para repositórios do TP: https://classroom50.org/DisciplinasProgramacao/progmod-tp-26-2/assignments/tp-26-2-xavi/accept?k=gjbfp2ef
+
+=== Exercícios de revisão (não pontuados) ===
+Solução do professor: https://github.com/DisciplinasProgramacao/ProgMod_Lab_Sucos.git

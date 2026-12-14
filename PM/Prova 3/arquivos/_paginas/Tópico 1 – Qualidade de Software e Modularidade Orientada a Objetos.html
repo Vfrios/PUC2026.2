@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 1 – Qualidade de Software e Modularidade Orientada a Objetos</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 1 – Qualidade de Software e Modularidade Orientada a Objetos</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-1-qualidade-de-software-e-modularidade-orientada-a-objetos">https://pucminas.instructure.com/courses/290144/pages/topico-1-qualidade-de-software-e-modularidade-orientada-a-objetos</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18657939/preview?verifier=1cd42c97-80fe-404b-9776-4c9c47e1ee42" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657939" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;"><span style="font-size: 18pt;"><span style="color: #ffffff;"><span style="font-size: 14pt; font-family: Arial;">Projeto Modular e Qualidade de Código</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657933/preview?verifier=0cd7b9f1-e88f-47b1-86ca-90fd626b911e" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657933" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1 1 0%; text-align: left; margin-left: -25px; min-height: 40px; align-items: center; position: relative; z-index: 1;">
+<p>Tópico 1 – Qualidade de Software e Modularidade Orientada a Objetos</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;"><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Compreender os principais fatores de qualidade de software;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Identificar como a modularidade contribui para a qualidade de sistemas orientados a objetos;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;">Compreender como a organização modular contribui para a manutenibilidade e reutilização de software.</span></li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%; text-align: justify;">
+<h4><span style="color: #196297;"><strong>Introdução</strong></span></h4>
+<p><span style="color: #333333;">Quando pensamos em qualidade de software, é comum associarmos esse conceito ao comportamento percebido pelo usuário. Um sistema que funciona corretamente, responde rapidamente e apresenta uma interface amigável costuma ser visto como um software de qualidade. Esses aspectos fazem parte dos chamados fatores externos, ou seja, características percebidas diretamente por quem utiliza o sistema, como usabilidade, eficiência, confiabilidade e segurança.</span></p>
+<p><span style="color: #333333;">No entanto, a qualidade de um software não depende apenas da experiência do usuário final. Existe também um conjunto de características menos visíveis, mas igualmente essenciais: os fatores internos de qualidade. Esses fatores estão relacionados à forma como o software foi projetado e implementado, incluindo aspectos como legibilidade do código, manutenibilidade, testabilidade e facilidade de evolução. Em outras palavras, são atributos que dizem respeito à estrutura interna do sistema e influenciam diretamente sua sustentabilidade ao longo do tempo.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div id="box-destaque" style="background-color: #ffffff; padding: 1%; text-align: justify; border: 2px solid #196297;">
+<div id="box-imagem-texto" style="padding-bottom: 1px; text-align: justify;"><img style="float: left; margin-top: 8px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657948/download?verifier=b39ca5db-4af0-429a-9a2f-52fd374fb144" alt="" width="102" height="102" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657948" data-api-returntype="File" loading="lazy">
+<div id="texto" style="padding-left: 90px; padding-right: 10px; text-align: justify; padding-top: 2px;">
+<p><span style="color: #333333;">Você sabia que existem normas internacionais que estabelecem critérios para avaliar a qualidade de um software? Uma das mais importantes é a ISO/IEC 25010, que organiza a qualidade em diferentes características, incluindo adequação funcional, confiabilidade, usabilidade, eficiência de desempenho, segurança e manutenibilidade. Essa norma mostra que a qualidade de software não é apenas uma </span><span style="color: #333333;">percepção subjetiva, mas um conjunto de atributos que podem ser analisados de forma sistemática.</span></p>
+</div>
+</div>
+</div>
+<p>&nbsp;</p>
+<p><span style="color: #333333;">Um ponto importante é que fatores externos e internos estão diretamente relacionados. Um sistema pode apresentar boa usabilidade e desempenho em sua primeira versão, mas, se seu código for mal estruturado, futuras modificações poderão introduzir falhas, comprometer o desempenho e dificultar sua manutenção. Isso significa que a qualidade percebida pelo usuário depende, em grande parte, da qualidade interna do projeto.</span></p>
+<div style="float: right; margin: 10px 0 10px 20px; text-align: right;">
+<p><img role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657945/preview?hidden=1&amp;verifier=1d081653-a845-4379-96fe-eb6bee66183f" alt="" width="298" height="217" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657945" data-api-returntype="File" loading="lazy"></p>
+</div>
+<p><span style="color: #333333;">É nesse contexto que a modularidade orientada a objetos se torna essencial. Modularizar significa organizar o sistema em partes menores, chamadas módulos ou classes, de modo que cada uma possua uma responsabilidade clara. Essa organização contribui para que o código seja mais compreensível, reutilizável e fácil de modificar.</span></p>
+<p><span style="color: #333333;">Na programação orientada a objetos, um bom design modular está fortemente associado a princípios como alta coesão e baixo acoplamento. Quando uma classe possui uma responsabilidade bem definida, dizemos que ela apresenta alta coesão. Quando as dependências entre classes são reduzidas, o sistema apresenta baixo acoplamento. Esses princípios são fundamentais para garantir fatores internos de qualidade, como manutenibilidade e testabilidade.</span></p>
+<p><span style="color: #333333;">Além das normas, existem também métricas que auxiliam na avaliação da qualidade interna do software. Algumas analisam aspectos como complexidade ciclomática, número de linhas de código, tamanho de métodos e dependências entre classes. Embora nenhuma métrica, isoladamente, determine a qualidade de um sistema, elas ajudam a identificar sinais de problemas de design e servem como apoio para decisões de melhoria.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div style="background-color: #eef6fb; padding: 25px; text-align: justify; border: 1px solid #d1e3f0;" title="conteúdo incorporado">
+<p><span style="color: #333333;">Ao longo deste tópico, o objetivo é compreender que a qualidade de software envolve tanto aspectos percebidos externamente quanto características internas da implementação. Mais do que fazer um sistema funcionar, o desafio está em projetá-lo de forma que continue funcionando bem, mesmo quando precisar ser modificado e evoluído.</span></p>
+</div>
+<p style="text-align: center;">&nbsp;</p>
+<p style="text-align: center;"><span style="color: #196297; font-size: 12pt;"><strong>Como destaca Martin Fowler: “Qualquer tolo consegue escrever código que um computador entenda. Bons programadores escrevem código que humanos entendam.”</strong></span></p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;">Nesta videoaula, você compreenderá os principais fatores internos e externos que caracterizam a qualidade de software e porque ela vai muito além do simples funcionamento de um sistema. Serão apresentados atributos essenciais, como confiabilidade, usabilidade, eficiência, manutenibilidade e legibilidade, além de uma introdução à ISO/IEC 25010 e a métricas utilizadas na avaliação da qualidade do software. Ao final, você será capaz de reconhecer os principais fatores de qualidade como elementos estratégicos no desenvolvimento de sistemas.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D7c732aaf-1b2b-4369-8ff8-a7e62a2836a7-279641" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;">Nesta videoaula, serão abordados os conceitos de modularidade, responsabilidade das classes e organização do código, bem como a relação entre alta coesão, baixo acoplamento e manutenibilidade. Ao longo da aula, você reconhecerá como uma boa estrutura modular favorece a reutilização, a testabilidade e a evolução dos sistemas, tornando o código mais claro, flexível e preparado para mudanças futuras. Ao final desta videoaula, você será capaz de reconhecer a relação entre modularização e qualidade de software.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D1430ba1f-c4ad-4222-9b67-3a2f0c93c7cd-279643" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p style="text-align: center;">&nbsp;</p>
+<p>&nbsp;</p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;"><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292884843208681328" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;"><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;"></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 5 – Modelagem de Classes com Diagramas UML</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 5 – Modelagem de Classes com Diagramas UML</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-5-modelagem-de-classes-com-diagramas-uml">https://pucminas.instructure.com/courses/290144/pages/topico-5-modelagem-de-classes-com-diagramas-uml</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18657939/preview?verifier=1cd42c97-80fe-404b-9776-4c9c47e1ee42" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657939" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor=""><span style="font-size: 18pt;"><span style="color: #ffffff;" data-darkreader-inline-color=""><span style="font-size: 14pt; font-family: Arial;">Projeto Modular e Qualidade de Código</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor="">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657933/preview?verifier=0cd7b9f1-e88f-47b1-86ca-90fd626b911e" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657933" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1 1 0%; text-align: left; margin-left: -25px; min-height: 40px; align-items: center;">
+<p>Tópico 5 – Modelagem de Classes com Diagramas UML</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;" data-darkreader-inline-border-bottom="" data-darkreader-inline-border-top="" data-darkreader-inline-bgcolor="">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;" data-darkreader-inline-color=""><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;" data-darkreader-inline-color="">Compreender o papel dos diagramas de classe UML na modelagem de sistemas orientados a objetos;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;" data-darkreader-inline-color="">Identificar os principais elementos de um diagrama de classes, como atributos, métodos e modificadores de acesso;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;" data-darkreader-inline-color="">Reconhecer os principais relacionamentos entre classes em diagramas UML;</span></li>
+<li style="text-align: justify;" data-list="ordered"><span style="color: #333333;" data-darkreader-inline-color="">Compreender como os diagramas UML auxiliam na documentação e comunicação do design de software.</span></li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%; text-align: justify;" data-darkreader-inline-bgcolor="">
+<h4><span style="color: #196297;" data-darkreader-inline-color=""><strong>Introdução</strong></span></h4>
+<div style="float: right; margin: 10px 0 10px 20px; text-align: right;">
+<p><img role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657942/preview?hidden=1&amp;verifier=66da3853-ff65-445a-b90c-7fd6eb28c238" alt="" width="275" height="209" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657942" data-api-returntype="File" loading="lazy"></p>
+</div>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Durante o desenvolvimento de sistemas orientados a objetos, compreender a estrutura e os relacionamentos entre os componentes da aplicação é uma atividade fundamental. Nesse contexto, representar o sistema apenas por meio do código pode dificultar a visualização da organização geral do projeto e a comunicação entre os membros da equipe.</span></p>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Imagine, por exemplo, a necessidade de realizar manutenção em um grande sistema desenvolvido em Java. Como identificar rapidamente quais classes se relacionam? Como compreender os tipos de relacionamento existentes entre os componentes do sistema? Seria necessário analisar a implementação de todas as classes individualmente? Agora, imagine a existência de um diagrama capaz de representar visualmente essas estruturas e relações de forma organizada e padronizada. É exatamente nesse contexto que surgem os Diagramas de Classe UML.</span></p>
+<p><span style="color: #333333;" data-darkreader-inline-color="">A UML (Unified Modeling Language) é uma linguagem de modelagem amplamente utilizada na Engenharia de Software para representar visualmente sistemas orientados a objetos. Entre seus diferentes tipos de diagramas, o Diagrama de Classes se destaca por representar a estrutura estática do sistema, descrevendo classes, atributos, métodos e os relacionamentos existentes entre os componentes.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div id="box-destaque" style="background-color: #ffffff; padding: 1%; text-align: justify; border: 2px solid #196297;">
+<div id="box-imagem-texto" style="padding-bottom: 1px; text-align: justify;"><img style="float: left; margin-top: 8px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657946/download?verifier=36c180d1-d04e-41eb-aea6-c4926a067b81" alt="" width="75" height="75" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657946" data-api-returntype="File" loading="lazy">
+<div id="texto" style="padding-left: 90px; padding-right: 10px; text-align: justify; padding-top: 2px;">
+<p><span style="color: #333333;" data-darkreader-inline-color="">Na prática, os diagramas UML funcionam como uma representação visual do projeto orientado a objetos. Uma classe pode ser modelada por meio de atributos, métodos e relacionamentos, permitindo que desenvolvedores compreendam rapidamente a estrutura e as responsabilidades dos componentes do sistema.</span></p>
+</div>
+</div>
+</div>
+<p>&nbsp;</p>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Durante o desenvolvimento de software, diagramas UML podem ser utilizados tanto para planejar a estrutura do sistema antes da implementação quanto para documentar e compreender soluções já desenvolvidas. Em muitos casos, código Java e diagramas UML evoluem de forma complementar ao longo do projeto.</span></p>
+<p><span style="color: #333333;" data-darkreader-inline-color="">Além da representação das classes, os Diagramas UML também permitem modelar diferentes tipos de relacionamento entre objetos. Associação, herança, agregação e composição são exemplos de relacionamentos que ajudam a descrever como os componentes do sistema interagem e se organizam estruturalmente.</span></p>
+<p style="text-align: justify;">&nbsp;</p>
+<div style="background-color: #eef6fb; padding: 25px; text-align: justify; border: 1px solid #d1e3f0;" title="conteúdo incorporado">
+<p><span style="color: #333333;" data-darkreader-inline-color="">Ao longo deste tópico, serão utilizados exemplos em Java e diagramas UML para demonstrar como classes e relacionamentos podem ser representados visualmente. Mais do que aprender símbolos e notações, o objetivo será compreender como a modelagem contribui para a comunicação, organização e documentação de sistemas orientados a objetos.</span><span style="text-align: center; background-color: #f7f7f7; font-family: inherit; font-size: 1rem;">&nbsp;</span></p>
+</div>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;" data-darkreader-inline-color=""><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;" data-darkreader-inline-border-top="" data-darkreader-inline-border-right="" data-darkreader-inline-border-bottom="" data-darkreader-inline-border-left=""><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;" data-darkreader-inline-color="">Nesta videoaula, você compreenderá o papel dos Diagramas de Classe UML na modelagem de sistemas orientados a objetos. Serão apresentados os principais elementos de uma classe, como atributos, métodos e modificadores de acesso, além da representação visual da estrutura estática de um sistema. Também será discutido como diagramas UML podem auxiliar tanto no planejamento quanto na documentação e compreensão de soluções desenvolvidas em Java. Ao final da videoaula, você será capaz de reconhecer como a UML contribui para a comunicação e organização do design de software.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D571b6c30-6fc4-4f13-bfc7-a99047ccf336-279648" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<h4 style="text-align: justify; color: #196297;" data-darkreader-inline-color=""><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;" data-darkreader-inline-border-top="" data-darkreader-inline-border-right="" data-darkreader-inline-border-bottom="" data-darkreader-inline-border-left=""><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;" data-darkreader-inline-color="">Nesta videoaula, serão apresentados os conceitos de associação e herança entre classes. Além das representações visuais desses relacionamentos em Diagramas UML, serão discutidos exemplos práticos de como implementá-los em Java. Ao final da videoaula, você não só será capaz de reconhecer e representar associações e heranças em diagramas de classes, como também implementar esses relacionamentos em Java.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D53091d45-9b03-48de-a954-6fa7760eb15a-280371" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<h4 style="text-align: justify; color: #196297;" data-darkreader-inline-color=""><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;" data-darkreader-inline-border-top="" data-darkreader-inline-border-right="" data-darkreader-inline-border-bottom="" data-darkreader-inline-border-left=""><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18657940/download?verifier=0d20e6f2-4166-4f3e-8804-fa5a950d285f" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657940" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p style="text-align: justify;"><span style="color: #333333;" data-darkreader-inline-color="">Nesta videoaula, serão apresentados os conceitos de agregação e composição entre classes. Além das representações visuais desses relacionamentos em Diagramas UML, serão discutidos exemplos práticos de como implementá-los em Java. Ao final da videoaula, você não só será capaz de reconhecer e representar agregações e composições em diagramas de classes, como também implementar esses relacionamentos em Java.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D5d66da25-4d96-43da-ab89-ca7feeafddf2-280374" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p>&nbsp;</p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor=""><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;" data-darkreader-inline-color="">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;" data-darkreader-inline-bgcolor="">
+<p>A figura apresenta um recorte de um diagrama de classes UML utilizado na modelagem de um sistema acadêmico.</p>
+<p><img style="display: block; margin-left: auto; margin-right: auto;" src="https://pucminas.instructure.com/courses/290144/files/18657924/preview?verifier=86aa00da-9a03-4bc4-97aa-ac6844634846" alt="Imagem1.png" loading="lazy" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18657924" data-api-returntype="File"></p>
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292884844433134458" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;" data-darkreader-inline-color=""><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;" data-darkreader-inline-bgcolor="">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;" data-darkreader-inline-bgimage="" data-darkreader-inline-bgcolor=""></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

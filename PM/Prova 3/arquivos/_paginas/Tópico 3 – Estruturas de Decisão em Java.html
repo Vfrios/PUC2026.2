@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 3 – Estruturas de Decisão em Java</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 3 – Estruturas de Decisão em Java</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-3-estruturas-de-decisao-em-java">https://pucminas.instructure.com/courses/290144/pages/topico-3-estruturas-de-decisao-em-java</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18779374/preview?verifier=2933e78b-975d-4966-80a9-1a99e043fbc2" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779374" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;"><span style="font-size: 18pt;"><span style="color: #ffffff;"><span style="font-size: 14pt; font-family: Arial;">Introdução à Linguagem de Programação Java</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779367/preview?verifier=8a6f32f5-1da5-486c-828e-cf4f5673a053" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779367" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1; text-align: left; margin-left: -25px; z-index: 1; min-height: 40px; align-items: center;">
+<p>Tópico 3 – Estruturas de Decisão em Java</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;"><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li data-list="ordered">Conhecer a finalidade das estruturas de decisão na linguagem Java;</li>
+<li data-list="ordered">Identificar a sintaxe das estruturas if, if-else e switch;</li>
+<li data-list="ordered">Compreender as diferenças entre o switch tradicional e o switch expression.</li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%;">
+<h4><span style="color: #196297;"><strong>Introdução</strong></span></h4>
+<p style="text-align: justify;"><span>Quando um programa é executado, nem todas as instruções precisam ser realizadas da mesma forma ou na mesma ordem. Em muitas situações, o fluxo de execução depende de uma condição lógica, permitindo que diferentes ações sejam executadas conforme os dados fornecidos pelo usuário ou o resultado de uma operação. Esse mecanismo é conhecido como estrutura de decisão, ou estrutura condicional, e constitui um dos principais recursos utilizados na construção de algoritmos e programas computacionais.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Figura 1</strong> – Fluxo de execução de uma estrutura de decisão</p>
+<p style="text-align: center;"><img src="https://pucminas.instructure.com/courses/290144/files/18779395/preview?verifier=8dec8343-b0d4-46a1-acd3-370e5b11de59" alt="Fluxograma de uma estrutura condicional em programação. O processo inicia com uma decisão representada pela pergunta “Condição é verdadeira?”. Se a resposta for “Sim (Verdadeiro)”, o fluxo segue para a execução do bloco de instruções A. Se a resposta for “Não (Falso)”, o fluxo segue para a execução do bloco de instruções B. Após a execução de qualquer uma das opções, o processo converge para o término do fluxo." width="581" height="439" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779395" data-api-returntype="File" loading="lazy"></p>
+<p style="text-align: center;"><span>Fonte: Elaborado pelo autor (2026) a partir da interação com o ChatGPT (OpenAI, 2026).</span></p>
+<p style="text-align: center;">&nbsp;</p>
+<p style="text-align: justify;">Na linguagem Java, as estruturas de decisão permitem avaliar expressões lógicas e selecionar o caminho de execução mais adequado para cada situação. Entre as estruturas mais utilizadas estão os comandos if, if-else e switch, empregados em problemas que envolvem validações, comparações e seleção entre diferentes alternativas. A escolha da estrutura mais apropriada depende das características do problema e da forma como as condições podem ser representadas.</p>
+<p style="text-align: justify;">O comando if é utilizado quando a execução de um trecho de código depende da verificação de uma condição lógica. Caso a condição seja verdadeira, o bloco de instruções associado é executado. Em situações em que diferentes ações devem ser realizadas conforme o resultado da condição, utiliza-se a estrutura if-else, que permite definir um bloco de instruções para o caso verdadeiro e outro para o caso falso. Essas estruturas são amplamente empregadas na validação de dados, no controle de fluxo e na implementação de regras de negócio.</p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Estruturas de decisão em Java</div>
+<div style="padding: 20px; background: #f8fafc;">
+<p><strong>Estrutura de decisão <code>if</code></strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>if (condicao) {
+
+    // instruções executadas se a condição for verdadeira
+
+}</code></pre>
+<p style="margin-top: 20px;"><strong>Estrutura de decisão <code>if-else</code></strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>if (condicao) {
+
+    // instruções executadas se a condição for verdadeira
+
+} else {
+
+    // instruções executadas se a condição for falsa
+
+}</code></pre>
+</div>
+</div>
+<p style="text-align: justify;">Quando uma decisão depende do valor assumido por uma variável ou expressão, a estrutura switch pode tornar o código mais organizado e legível do que uma sequência de comandos if-else. Nas versões mais recentes da linguagem, foi introduzido o switch expression, que modernizou essa estrutura ao substituir a sintaxe baseada em dois-pontos (:) e no comando break por uma sintaxe utilizando o operador seta (-&gt;). Além disso, diferentemente do switch tradicional, o switch expression pode retornar um valor diretamente, tornando o código mais conciso, legível e adequado a diversas situações de programação.</p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Estruturas de decisão switch em Java</div>
+<div style="padding: 20px; background: #f8fafc;">
+<p><strong>Estrutura de decisão <code>switch</code> tradicional</strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>String mensagem;
+
+switch (opcao) {
+
+    case 1:
+
+        mensagem = "Cadastrar";
+
+        break;
+
+    case 2:
+
+        mensagem = "Consultar";
+
+        break;
+
+    default:
+
+        mensagem = "Inválido";
+
+        break;
+
+}</code></pre>
+<p style="margin-top: 20px;"><strong>Estrutura de decisão <code>switch expression</code></strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>String mensagem = switch (opcao) {
+
+    case 1 -&gt; "Cadastrar";
+
+    case 2 -&gt; "Consultar";
+
+    default -&gt; "Inválido";
+
+};</code></pre>
+</div>
+</div>
+<p style="text-align: justify;">A utilização adequada das estruturas de decisão contribui para o desenvolvimento de programas mais organizados, legíveis e fáceis de manter. Além de controlar o fluxo de execução, essas estruturas permitem representar regras de negócio, validar informações e responder de forma adequada às diferentes situações que podem ocorrer durante a execução de uma aplicação. Por esse motivo, constituem um dos fundamentos da programação e estão presentes em aplicações dos mais diversos domínios.</p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Quadro 1</strong> – Principais estruturas de decisão em Java</p>
+<table style="border-collapse: collapse; width: 65.1512%; height: 259px; border-color: #d0dce6; margin-left: auto; margin-right: auto;" title="conteúdo incorporado" border="1">
+<tbody>
+<tr style="height: 65.6771px;">
+<td style="width: 16.6686%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Estrutura</strong></span></td>
+<td style="width: 41.2057%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Finalidade</strong></span></td>
+<td style="width: 42.1375%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Situação típica de uso</strong></span></td>
+</tr>
+<tr style="height: 72.0139px;">
+<td style="width: 16.6686%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p><strong>if</strong></p>
+</td>
+<td style="width: 41.2057%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p>Executar um bloco quando uma condição é verdadeira</p>
+</td>
+<td style="width: 42.1375%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p>Validar idade mínima para cadastro</p>
+</td>
+</tr>
+<tr style="height: 69.7049px;">
+<td style="width: 16.6686%; height: 69.7049px; text-align: center; border-color: #a1bacd;">
+<p><strong>if-else</strong></p>
+</td>
+<td style="width: 41.2057%; height: 69.7049px; text-align: center; border-color: #a1bacd;">
+<p>Escolher entre duas alternativas</p>
+</td>
+<td style="width: 42.1375%; height: 69.7049px; text-align: center; border-color: #a1bacd;">
+<p>Verificar se um usuário possui acesso ao sistema</p>
+</td>
+</tr>
+<tr style="height: 73.0035px;">
+<td style="width: 16.6686%; height: 73.0035px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p><strong>switch</strong></p>
+</td>
+<td style="width: 41.2057%; height: 73.0035px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p>Selecionar uma alternativa entre vários casos</p>
+</td>
+<td style="width: 42.1375%; height: 73.0035px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p>Escolher uma opção de menu</p>
+</td>
+</tr>
+<tr style="height: 73.1181px;">
+<td style="width: 16.6686%; height: 73.1181px; text-align: center; border-color: #a1bacd;">
+<p><strong>switch expression</strong></p>
+</td>
+<td style="width: 41.2057%; height: 73.1181px; text-align: center; border-color: #a1bacd;">
+<p>Selecionar uma alternativa entre vários casos ou produzir um valor</p>
+</td>
+<td style="width: 42.1375%; height: 73.1181px; text-align: center; border-color: #a1bacd;">
+<p>Escolher uma opção de menu ou atribuir um resultado conforme uma opção</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;"><span style="font-size: 10pt;"><strong>Fonte:</strong> Elaborado pelo autor.</span></p>
+<p style="text-align: center;">&nbsp;</p>
+<p><strong>Nota</strong>: O switch expression pode ser utilizado nos mesmos cenários do switch tradicional. Sua principal diferença está na sintaxe mais concisa e na possibilidade de produzir um valor diretamente como resultado da expressão.</p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p>Esta videoaula apresenta os principais conceitos relacionados às estruturas de decisão da linguagem Java. Serão abordadas as principais estruturas condicionais, sua sintaxe, finalidade e aplicações, além das diferenças entre o switch tradicional e o switch expression. Ao longo da apresentação, pequenos trechos de código serão utilizados para ilustrar os conceitos e demonstrar sua utilização em diferentes situações.</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D6f392d98-e22c-4e2e-9ca3-55e7b5a1ddc7-280844" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p>Nesta videoaula será desenvolvido um programa em Java de forma prática, demonstrando a utilização das estruturas de decisão na resolução de um problema computacional. Durante a implementação serão aplicados os conceitos apresentados anteriormente, permitindo compreender como as estruturas condicionais controlam o fluxo de execução de um programa e contribuem para a construção de soluções organizadas e legíveis.</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D3f939411-3bb7-4dd6-ac2f-c81ba71a0ccc-281006" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p>&nbsp;</p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;"><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292901404856199088" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;"><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;"></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 6 – Manipulação de Arquivos-Texto em Java</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 6 – Manipulação de Arquivos-Texto em Java</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-6-manipulacao-de-arquivos-texto-em-java">https://pucminas.instructure.com/courses/290144/pages/topico-6-manipulacao-de-arquivos-texto-em-java</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18779374/preview?verifier=2933e78b-975d-4966-80a9-1a99e043fbc2" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779374" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;"><span style="font-size: 18pt;"><span style="color: #ffffff;"><span style="font-size: 14pt; font-family: Arial;">Introdução à Linguagem de Programação Java</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779367/preview?verifier=8a6f32f5-1da5-486c-828e-cf4f5673a053" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779367" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1; text-align: left; margin-left: -25px; z-index: 1; min-height: 40px; align-items: center;">
+<p>Tópico 6 – Manipulação de Arquivos-Texto em Java</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;"><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li data-list="ordered"><span style="color: #333333;">Conhecer a finalidade da manipulação de arquivos-texto em programas Java;</span></li>
+<li data-list="ordered"><span style="color: #333333;">Identificar as principais classes utilizadas na leitura e gravação de arquivos-texto;</span></li>
+<li data-list="ordered"><span style="color: #333333;">Compreender o processo de leitura de dados de arquivos-texto;</span></li>
+<li data-list="ordered"><span style="color: #333333;">Compreender o processo de gravação de dados em arquivos-texto.</span></li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%;">
+<h4><span style="color: #333333;"><strong>Introdução</strong></span></h4>
+<p style="text-align: justify;"><span style="color: #333333;">Grande parte das aplicações computacionais necessita armazenar informações de forma permanente para que possam ser utilizadas posteriormente. Cadastros de clientes, listas de produtos, registros de vendas e resultados de processamento são exemplos de dados que frequentemente precisam ser gravados em arquivos. <br><br>A manipulação de arquivos-texto permite que programas leiam informações previamente armazenadas e gravem novos dados, possibilitando a troca de informações entre diferentes aplicações e a persistência dos dados produzidos durante a execução de um programa.</span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Em Java, a manipulação de arquivos-texto é realizada por meio de classes da biblioteca padrão da linguagem. Entre as principais classes utilizadas para leitura de arquivos estão <strong>FileReader</strong>, <strong>BufferedReader </strong>e <strong>Scanner</strong>, cada uma oferecendo recursos adequados para diferentes formas de processamento dos dados. Para a gravação de informações, destacam-se as classes <strong>FileWriter e BufferedWriter</strong>, responsáveis por escrever dados em arquivos-texto de maneira estruturada e eficiente.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><span style="color: #333333;"><strong>Quadro 1</strong> – Principais classes para manipulação de arquivos</span></p>
+<table style="border-collapse: collapse; width: 49.3963%; height: 456px; border-color: #d0dce6; margin-left: auto; margin-right: auto;" title="conteúdo incorporado" border="1">
+<tbody>
+<tr style="height: 65.6771px;">
+<td style="width: 28.7943%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Classe</strong></span></td>
+<td style="width: 71.228%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Finalidade</strong></span></td>
+</tr>
+<tr style="height: 72.0139px;">
+<td style="width: 28.7943%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p><strong>FileReader</strong></p>
+</td>
+<td style="width: 71.228%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p>Leitura de caracteres de um arquivo</p>
+</td>
+</tr>
+<tr style="height: 69.7049px;">
+<td style="width: 28.7943%; height: 69.7049px; text-align: center; border-color: #a1bacd;"><strong>BufferedReader</strong></td>
+<td style="width: 71.228%; height: 69.7049px; text-align: center; border-color: #a1bacd;">Leitura eficiente, linha a linha</td>
+</tr>
+<tr style="height: 85px;">
+<td style="width: 28.7943%; height: 85px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;"><strong>Scanner</strong></td>
+<td style="width: 71.228%; height: 85px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">Leitura de dados formatados</td>
+</tr>
+<tr style="height: 109.125px;">
+<td style="width: 28.7943%; text-align: center; border-color: #a1bacd; background-color: #ffffff; height: 109.125px;"><strong>FileWriter</strong></td>
+<td style="width: 71.228%; text-align: center; border-color: #a1bacd; background-color: #ffffff; height: 109.125px;">
+<p>Escrita de caracteres em arquivo</p>
+</td>
+</tr>
+<tr style="height: 97.066px;">
+<td style="width: 28.7943%; text-align: center; border-color: #a1bacd; background-color: #d0dce6; height: 97.066px;"><strong>BufferedWriter</strong></td>
+<td style="width: 71.228%; text-align: center; border-color: #a1bacd; background-color: #d0dce6; height: 97.066px;">Escrita eficiente em arquivo</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;"><span style="color: #333333; font-size: 10pt;"><strong>Fonte:</strong> Elaborado pelo autor.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: justify;"><span style="color: #333333;">A leitura de arquivos consiste em abrir um arquivo existente, percorrer seu conteúdo e processar as informações armazenadas. Dependendo do formato dos dados, esse processamento pode envolver a leitura de linhas completas, a separação de campos e a conversão de valores para diferentes tipos de dados. Arquivos nos formatos <strong>.txt e .csv</strong> são amplamente utilizados por sua simplicidade e compatibilidade com diversos sistemas, tornando-se alternativas frequentes para o armazenamento e a troca de informações.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><span style="color: #333333;"><strong>Figura 1</strong> – Estrutura geral para leitura de um arquivo-texto</span></p>
+<p style="text-align: center;"><img src="https://pucminas.instructure.com/courses/290144/files/18779402/preview?verifier=2756a19c-1d33-445e-a51f-58764508a54c" alt="Fluxo de leitura de arquivos: abrir, ler, processar dados e fechar o arquivo." width="981" height="552" loading="lazy" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779402" data-api-returntype="File"></p>
+<p style="text-align: center;"><span>Fonte: Elaborado pelo autor (2026) a partir da interação com o ChatGPT (OpenAI, 2026).</span></p>
+<p>&nbsp;</p>
+<p style="text-align: justify;"><span style="color: #333333;">Após o processamento das informações, muitas aplicações precisam registrar resultados ou produzir novos arquivos. Para essa finalidade, Java disponibiliza classes que permitem criar arquivos e gravar dados de forma sequencial, possibilitando a geração de relatórios, registros de execução (logs) e arquivos contendo informações processadas pelo programa.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><span style="color: #333333;"><strong>Figura 2</strong> – Estrutura geral para gravação de um arquivo-texto</span></p>
+<p style="text-align: center;"><img src="https://pucminas.instructure.com/courses/290144/files/18779399/preview?verifier=4fc3a198-6a99-415e-8950-a09532cedcd7" alt="Fluxo de gravação de arquivos: abrir, escrever dados, finalizar a gravação e fechar." width="994" height="559" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779399" data-api-returntype="File" loading="lazy"></p>
+<p style="text-align: center;"><span>Fonte: Elaborado pelo autor (2026) a partir da interação com o ChatGPT (OpenAI, 2026).</span></p>
+<p>&nbsp;</p>
+<p><span style="color: #333333;">A manipulação de arquivos-texto amplia significativamente as possibilidades de desenvolvimento de aplicações em Java. Ao integrar informações armazenadas externamente aos programas, torna-se possível automatizar tarefas, processar grandes volumes de dados e produzir resultados que podem ser reutilizados por outros sistemas ou analisados posteriormente.</span></p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><span style="color: #333333;"><strong>Videoaula<br><br></strong></span></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><span style="color: #333333;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="69" height="69" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy"></span>
+<div id="texto-videoaula" style="text-align: justify;">
+<p><span style="color: #333333;">Esta videoaula apresenta os principais conceitos relacionados à manipulação de arquivos-texto na linguagem Java. Serão abordadas a finalidade da leitura e da gravação de arquivos, as principais classes utilizadas nesse processo e o papel dos arquivos-texto no armazenamento permanente e no intercâmbio de dados entre aplicações.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 700px; height: 442px; display: inline-block;" title="03 Manipulação de Arquivos-Texto em Java" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D8a3a8744-4853-4dbc-95b0-d3b6419de32e-278844%26custom_arc_show_rolling_transcript%3Dtrue%26custom_arc_start_at%3D0" width="720" height="405" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *" data-titletext="03 Manipulação de Arquivos-Texto em Java" data-studio-resizable="true" data-studio-tray-enabled="true" data-studio-convertible-to-link="true"></iframe></p>
+<p style="text-align: center;"><span style="color: #333333;">&nbsp;</span></p>
+<h4 style="text-align: justify; color: #196297;"><span style="color: #333333;"><strong>Videoaula<br><br></strong></span></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><span style="color: #333333;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy"></span>
+<div id="texto-videoaula" style="text-align: justify;">
+<p><span style="color: #333333;">Esta videoaula apresenta os principais recursos utilizados para a leitura de arquivos-texto na linguagem Java. Serão abordadas as etapas envolvidas na abertura de arquivos, na leitura de seu conteúdo e no processamento das informações armazenadas, utilizando pequenos trechos de código para ilustrar os conceitos apresentados.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D7e668682-dfb7-4408-941a-1c9ed1012079-281070" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<p style="text-align: center;"><span style="color: #333333;">&nbsp;</span></p>
+<h4 style="text-align: justify; color: #196297;"><span style="color: #333333;"><strong>Videoaula<br><br></strong></span></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><span style="color: #333333;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy"></span>
+<div id="texto-videoaula" style="text-align: justify;">
+<p><span style="color: #333333;">Esta videoaula apresenta os principais recursos utilizados para a gravação de arquivos-texto na linguagem Java. Serão abordadas as etapas envolvidas na criação e escrita de arquivos, bem como o encerramento adequado do processo de gravação. Pequenos trechos de código serão utilizados para ilustrar os conceitos e demonstrar sua aplicação.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D152cb9a4-c556-4c15-bbde-3fd8c8feaa65-281069" width="700" height="441" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen"></iframe></p>
+<h4 style="text-align: justify; color: #196297;"><span style="color: #333333;"><strong>Videoaula<br><br></strong></span></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><span style="color: #333333;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy"></span>
+<div id="texto-videoaula" style="text-align: justify;">
+<p><span style="color: #333333;">Nesta videoaula será desenvolvido um programa em Java de forma prática, demonstrando a utilização da leitura e da gravação de arquivos-texto na resolução de um problema computacional. Durante a implementação, serão aplicados os conceitos apresentados anteriormente, proporcionando uma visão integrada da manipulação de arquivos em aplicações Java.</span></p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 700px; height: 442px; display: inline-block;" title="06 Desenvolvendo um Programa com Manipulação de Arquivos-Texto em Java" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3Dbdb15394-5e15-4574-b90f-8573b8118c59-278700%26custom_arc_show_rolling_transcript%3Dtrue%26custom_arc_start_at%3D0" width="720" height="405" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *" data-titletext="06 Desenvolvendo um Programa com Manipulação de Arquivos-Texto em Java" data-studio-resizable="true" data-studio-tray-enabled="true" data-studio-convertible-to-link="true"></iframe></p>
+<p>&nbsp;</p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;"><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292901405951914718" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;"><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;"></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>

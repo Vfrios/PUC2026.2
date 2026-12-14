@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Tópico 5 – Modularização: Métodos e Parâmetros</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b1f23}img{max-width:100%;height:auto}pre,code{background:#f4f6f8;padding:2px 4px;border-radius:4px}</style>
+</head>
+<body>
+<h1>Tópico 5 – Modularização: Métodos e Parâmetros</h1>
+<p style="font-size:12px;color:#666">Origem: <a href="https://pucminas.instructure.com/courses/290144/pages/topico-5-modularizacao-metodos-e-parametros">https://pucminas.instructure.com/courses/290144/pages/topico-5-modularizacao-metodos-e-parametros</a></p><hr/>
+<link rel="stylesheet" href="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/5994588/pucminas_graduacao.mobile.css"><div id="topo" class="content-box" style="margin-top: 0;">
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+<div id="banner"><img id="11762477" style="min-width: 100%;" src="https://pucminas.instructure.com/courses/290144/files/18779374/preview?verifier=2933e78b-975d-4966-80a9-1a99e043fbc2" alt="PUC Minas - Unidade Digital de Aprendizagem" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779374" data-api-returntype="File" loading="lazy"></div>
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 0.5%; padding-right: 15px; margin-top: 2px; text-align: right;"><span style="font-size: 18pt;"><span style="color: #ffffff;"><span style="font-size: 14pt; font-family: Arial;">Introdução à Linguagem de Programação Java</span></span></span></div>
+<hr style="margin-top: 1px; height: 3px; background: #196297;">
+<div style="display: flex; align-items: center; margin-top: 1%; flex-wrap: wrap;">
+<div id="icon" class="d-none d-lg-block" style="background-color: #ffffff; font-size: 14pt; margin: auto; padding: 8px; width: 6vw; max-width: 45px; height: 6vw; max-height: 45px; border-radius: 50%; z-index: 2; display: flex; align-items: center; justify-content: center; border: 3px solid #005480;"><img id="11768120" style="width: 80%; height: auto;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779367/preview?verifier=8a6f32f5-1da5-486c-828e-cf4f5673a053" alt="" width="100%" height="100%" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779367" data-api-returntype="File" loading="lazy"></div>
+<div id="titulo" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 1.2em; color: #ffffff; padding-left: 30px; padding-right: 5px; flex: 1; text-align: left; margin-left: -25px; z-index: 1; min-height: 40px; align-items: center;">
+<p>Tópico 5 – Modularização: Métodos e Parâmetros</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="border-bottom: 3px solid #196297; border-top: 3px solid #196297; background-color: #f2f2f2; padding: 20px; text-align: justify;">
+<p><span style="font-size: 14pt; color: #196297; font-family: Arial;"><strong>Ao final deste tópico, você será capaz de:</strong></span></p>
+<ul>
+<li data-list="ordered">Conhecer a finalidade dos métodos na modularização de programas em Java;</li>
+<li data-list="ordered">Identificar a estrutura de declaração e chamada de métodos;</li>
+<li data-list="ordered">Compreender a utilização de parâmetros e valores de retorno na comunicação entre métodos;</li>
+<li data-list="ordered">Compreender o comportamento da passagem de vetores como parâmetros em Java.</li>
+</ul>
+</div>
+<p>&nbsp;</p>
+<div id="conteudo" class="content-box" style="margin-top: 10px; margin-bottom: 10px; background-color: #f7f7f7; padding: 1.5% 2.5%;">
+<h4><span style="color: #196297;"><strong>Introdução</strong></span></h4>
+<p style="text-align: justify;"><span style="color: #333333;">À medida que os programas crescem em tamanho e complexidade, torna-se necessário organizar melhor o código para facilitar sua leitura, manutenção e reutilização. Em vez de concentrar todas as instruções em um único bloco, é possível dividir a solução em partes menores, cada uma responsável por uma tarefa específica. Esse processo é conhecido como modularização e constitui uma das principais práticas para o desenvolvimento de programas organizados e de fácil manutenção.</span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Em Java, a modularização é realizada principalmente por meio dos métodos, que representam blocos de código responsáveis pela execução de uma determinada funcionalidade. Um método pode ser chamado sempre que sua execução for necessária, evitando a repetição de código e favorecendo a reutilização de soluções já implementadas. Além de tornar os programas mais organizados, os métodos facilitam a divisão de responsabilidades entre diferentes partes da aplicação.</span></p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Estrutura geral de declaração de um método</div>
+<div style="padding: 20px; background: #f8fafc;">
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>tipoRetorno nomeMetodo() {
+
+    // corpo do método contendo as instruções
+
+}</code></pre>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Figura 1</strong> – Modularização: programa dividido em módulos</p>
+<p style="text-align: center;"><img src="https://pucminas.instructure.com/courses/290144/files/18779396/preview?verifier=34a5232c-c364-4bd7-8a29-1273aa998239" alt="Diagrama que ilustra a organização modular de um programa Java. O método main() é apresentado como ponto de entrada e responsável por coordenar a execução do programa, chamando três módulos: lerDados(), encarregado da entrada de dados; processar(), responsável pelos cálculos e processamento das informações; e exibirResultados(), que apresenta os resultados ao usuário. Na parte inferior, há a indicação de que cada método executa uma tarefa específica, contribuindo para a organização, legibilidade, reutilização e manutenção do código." width="730" height="499" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779396" data-api-returntype="File" loading="lazy"></p>
+<p style="text-align: center;"><span>Fonte: Elaborado pelo autor (2026) a partir da interação com o ChatGPT (OpenAI, 2026).</span></p>
+<p>&nbsp;</p>
+<p style="text-align: justify;"><span style="color: #333333;">Os métodos podem receber informações por meio de parâmetros, permitindo que uma mesma implementação seja utilizada em diferentes situações. Além disso, podem produzir um resultado por meio de um valor de retorno, que pode ser utilizado posteriormente pelo programa. Esses mecanismos permitem a troca de informações entre diferentes métodos, contribuindo para a construção de soluções mais flexíveis e reutilizáveis.</span></p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Método com parâmetros e valor de retorno</div>
+<div style="padding: 20px; background: #f8fafc;">
+<p><span style="color: #333333;"><strong>O método retorna a soma dos números inteiros informados como parâmetros a e b</strong></span></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>int somar(int a, int b) {
+
+    return a + b;
+
+}</code></pre>
+</div>
+</div>
+<p style="text-align: justify;"><span style="color: #333333;"><strong>Nota</strong>: A palavra-chave return é utilizada para encerrar a execução de um método e devolver um valor ao código que realizou sua chamada. Quando um método não precisa retornar nenhum valor, utiliza-se a palavra-chave void no lugar do tipo de retorno.</span></p>
+<p style="text-align: justify;"><span style="color: #333333;">Após sua declaração, um método pode ser executado por meio de uma chamada, momento em que são fornecidos os argumentos correspondentes aos parâmetros definidos. Durante essa chamada, ocorre a transferência das informações necessárias para a execução da tarefa, e, quando houver um valor de retorno, esse resultado pode ser armazenado em uma variável ou utilizado diretamente em uma expressão.</span></p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Chamada de método</div>
+<div style="padding: 20px; background: #f8fafc;">
+<p><span style="color: #333333;"><strong>A variável resultado irá armazenar o valor 8 (retornado pelo método somar)</strong></span></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>void main() {
+
+    int resultado = somar(5, 3);
+
+    IO.println(resultado); // 8
+
+}</code></pre>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Figura 2 </strong>– Fluxo de chamada de um método</p>
+<p style="text-align: center;"><img src="https://pucminas.instructure.com/courses/290144/files/18779397/preview?verifier=ac7113c7-6f24-481e-b892-c5503549434c" alt="Fluxo de execução de métodos: chamada, recebimento de parâmetros, execução e retorno." data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779397" data-api-returntype="File" loading="lazy"></p>
+<p style="text-align: center;"><span>Fonte: Elaborado pelo autor (2026) a partir da interação com o ChatGPT (OpenAI, 2026).</span></p>
+<p>&nbsp;</p>
+<p style="text-align: justify;"><span style="color: #333333;">Os argumentos passados para um método também podem ser fornecidos por meio de variáveis previamente declaradas. Quando parâmetros de tipos primitivos são utilizados, as alterações realizadas dentro do método não modificam os valores das variáveis existentes no código que realizou a chamada. Dessa forma, cada método trabalha com sua própria cópia dos valores recebidos, preservando o conteúdo das variáveis originais.</span></p>
+<div style="border-radius: 8px; overflow: hidden; margin: 20px 0px; border: 1px solid #d1d9e0;" title="conteúdo incorporado">
+<div style="background: #1f5f99; color: #ffffff; padding: 10px 15px;">Passagem de parâmetros em métodos</div>
+<div style="padding: 20px; background: #f8fafc;">
+<p><strong>Passagem de parâmetro de tipo primitivo<br><br><span style="color: #333333;">O valor impresso é 10, indicando que a variável valor não sofreu alteração</span><br></strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>void alterar(int numero) {
+
+    numero = 20;
+
+}
+
+void main() {
+
+    int valor = 10;
+
+    alterar(valor);
+
+    IO.println(valor); // 10
+
+}</code></pre>
+<p><strong>Passagem de parâmetro de vetor<br><br><span style="color: #333333;">O valor impresso é 100, indicando que o elemento na posição 0 sofreu alteração</span><br></strong></p>
+<pre style="background: #ffffff; padding: 12px; border-radius: 6px; overflow-x: auto; border: 1px solid #d1d9e0;"><code>void alterarVetor(int[] vetor) {
+
+    vetor[0] = 100;
+
+}
+
+void main() {
+
+    int[] valores = {10, 20, 30};
+
+    alterarVetor(valores);
+
+    IO.println(valores[0]); // 100
+
+}</code></pre>
+</div>
+</div>
+<p style="text-align: justify;"><span style="color: #333333;">A utilização de métodos representa um dos principais mecanismos de organização de programas em Java. Ao dividir um problema em tarefas menores e reutilizáveis, torna-se possível desenvolver aplicações mais legíveis, modulares e fáceis de manter, características essenciais para a construção de sistemas de software de maior porte.</span></p>
+<p>&nbsp;</p>
+<p style="text-align: center;"><strong>Quadro 1</strong> – Principais elementos de um método em Java</p>
+<table style="border-collapse: collapse; width: 49.3963%; height: 456px; border-color: #d0dce6; margin-left: auto; margin-right: auto;" title="conteúdo incorporado" border="1">
+<tbody>
+<tr style="height: 65.6771px;">
+<td style="width: 28.7943%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Conceito</strong></span></td>
+<td style="width: 71.228%; height: 65.6771px; text-align: center; vertical-align: middle; background-color: #155382; border-color: #a1bacd;"><span style="color: #ffffff; font-size: 14pt;"><strong>Função</strong></span></td>
+</tr>
+<tr style="height: 72.0139px;">
+<td style="width: 28.7943%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p><strong>Método</strong></p>
+</td>
+<td style="width: 71.228%; height: 72.0139px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">
+<p>Executar uma tarefa específica</p>
+</td>
+</tr>
+<tr style="height: 69.7049px;">
+<td style="width: 28.7943%; height: 69.7049px; text-align: center; border-color: #a1bacd;">Parâmetro</td>
+<td style="width: 71.228%; height: 69.7049px; text-align: center; border-color: #a1bacd;">Receber informações no método</td>
+</tr>
+<tr style="height: 85px;">
+<td style="width: 28.7943%; height: 85px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">Argumento</td>
+<td style="width: 71.228%; height: 85px; text-align: center; border-color: #a1bacd; background-color: #d0dce6;">Valor passado ao parâmetro do método</td>
+</tr>
+<tr style="height: 109.125px;">
+<td style="width: 28.7943%; text-align: center; border-color: #a1bacd; background-color: #ffffff; height: 109.125px;">Valor de retorno</td>
+<td style="width: 71.228%; text-align: center; border-color: #a1bacd; background-color: #ffffff; height: 109.125px;">
+<p>Resultado produzido pelo método;</p>
+<p>tipoRetorno é void quando o método não tem retorno</p>
+</td>
+</tr>
+<tr style="height: 97.066px;">
+<td style="width: 28.7943%; text-align: center; border-color: #a1bacd; background-color: #d0dce6; height: 97.066px;">Return</td>
+<td style="width: 71.228%; text-align: center; border-color: #a1bacd; background-color: #d0dce6; height: 97.066px;">Encerrar o método e devolver um valor</td>
+</tr>
+</tbody>
+</table>
+<p style="text-align: center;"><span style="font-size: 10pt;"><strong>Fonte:</strong> Elaborado pelo autor.</span></p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p>Esta videoaula apresenta os principais conceitos relacionados à modularização de programas na linguagem Java. Serão abordados o conceito de métodos, sua estrutura de declaração e chamada, a utilização de parâmetros e valores de retorno, bem como o comportamento da passagem de vetores como parâmetros. Ao longo da apresentação, pequenos trechos de código serão utilizados para ilustrar os conceitos e demonstrar sua aplicação na organização de programas.</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 700px; height: 442px; display: inline-block;" title="V3 05 Modularização, Métodos e Parâmetros em Java" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3Dbdccb18f-558c-4e50-b4eb-5e043dec1b68-281482%26custom_arc_show_rolling_transcript%3Dtrue%26custom_arc_start_at%3D0" width="720" height="405" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *" data-titletext="V3 05 Modularização, Métodos e Parâmetros em Java" data-studio-resizable="true" data-studio-tray-enabled="true" data-studio-convertible-to-link="true"></iframe></p>
+<h4 style="text-align: justify; color: #196297;"><strong>Videoaula<br><br></strong></h4>
+<div id="videoaula" style="padding: 20px; border-radius: 10px; display: flex; gap: 16px; align-items: center; border: 2px solid #196297;"><img style="margin-right: 12px;" role="presentation" src="https://pucminas.instructure.com/courses/290144/files/18779365/download?verifier=45821c4c-afcf-48ce-99fb-6304c75f3899" alt="" width="68" height="68" data-api-endpoint="https://pucminas.instructure.com/api/v1/courses/290144/files/18779365" data-api-returntype="File" loading="lazy">
+<div id="texto-videoaula" style="text-align: justify;">
+<p>Nesta videoaula será desenvolvido um programa em Java de forma prática, demonstrando a utilização de métodos na organização e modularização de uma solução computacional. Durante a implementação, serão aplicados os conceitos apresentados anteriormente, incluindo a declaração e a chamada de métodos, a utilização de parâmetros e valores de retorno, proporcionando uma visão integrada do desenvolvimento de programas modulares em Java.</p>
+</div>
+</div>
+<p>&nbsp;</p>
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 700px; height: 442px; display: inline-block;" title="05 Desenvolvendo um Programa com Métodosem Java" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminas.instructuremedia.com%2Flti%2Flaunch%3Fcustom_arc_launch_type%3Dbare_embed%26custom_arc_media_id%3D1d16e3c4-550e-4552-8cef-bc0fa5015cd2-278701%26custom_arc_show_rolling_transcript%3Dtrue%26custom_arc_start_at%3D0" width="720" height="405" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *" data-titletext="05 Desenvolvendo um Programa com Métodosem Java" data-studio-resizable="true" data-studio-tray-enabled="true" data-studio-convertible-to-link="true"></iframe></p>
+</div>
+<div id="questao-fixacao-banner" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); font-size: 12pt; padding: 1%; text-align: center; padding-top: 20px; padding-bottom: 20px;"><span style="color: #ffffff; font-size: 14pt; vertical-align: inherit;">&nbsp;Atividade de Fixação Não Pontuada - Ao concluir este tópico, responda à questão:&nbsp;</span></div>
+<div id="questao-fixacao-atividade" style="margin-top: 1px; margin-bottom: 10px; background-color: #ffffff; padding: 1.5% 2.5%;">
+<p style="text-align: center;"><iframe class="lti-embed" style="width: 100%; height: 600px;" title="" src="https://pucminas.instructure.com/courses/290144/external_tools/retrieve?display=borderless&amp;url=https%3A%2F%2Fpucminasvirtual.h5p.com%2Fcontent%2F1292901405618640508" width="779" height="600" loading="lazy" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *; fullscreen *"></iframe></p>
+</div>
+<p style="text-align: right; color: #196297;"><strong>&gt;&gt; Quando se sentir pronto(a), avance para o próximo tópico.</strong></p>
+<hr style="margin-bottom: 10px; height: 3px; background-color: #196297;">
+<div id="faixa" style="background: linear-gradient(to right, #155382, #196297, #1d7cc0, #155787); padding: 1.2%; margin-top: 1px;"></div>
+</div>
+</div><script src="https://instructure-uploads.s3.amazonaws.com/account_117480000000000001/attachments/18126021/pucminas_graduacao.js"></script>
+</body>
+</html>
